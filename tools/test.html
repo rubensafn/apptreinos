@@ -1,0 +1,4 @@
+<!doctype html><body style="margin:0;background:#1d2bb8"><canvas id=c></canvas>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.min.js"}}</script>
+<script type=module>import{Stage}from'./stage.js';import{moves}from'./moves.js';const d=await(await fetch('body.json')).json();const S=new Stage(d,c);S.r.setPixelRatio(1);window.S=S;window.moves=moves;
+window.shot=(id,t,y,p,w=300,h=300)=>{S.resize(w,h);S.load(moves.find(m=>m.id===id),1);if(y!=null){S.a.yaw=S.a.yawT=y;S.a.pit=S.a.pitT=p}S.t=t;S.draw(0);return c.toDataURL('image/png')};window.ok=1</script>
