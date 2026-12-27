@@ -8,10 +8,10 @@ export class Stage{
     this.r.setPixelRatio(Math.min(devicePixelRatio||1,2));this.r.shadowMap.enabled=true;this.r.shadowMap.type=T.PCFSoftShadowMap
     this.r.toneMapping=T.ACESFilmicToneMapping;this.r.toneMappingExposure=1.02
     const s=this.s=new T.Scene();this.c=new T.PerspectiveCamera(26,1,.1,40)
-    s.add(new T.HemisphereLight('#ffe9dc','#2a1410',.95))
-    const k=new T.DirectionalLight('#fff4ea',2.9);k.position.set(-2.2,4.2,2.6);k.castShadow=true;k.shadow.mapSize.set(1024,1024);k.shadow.radius=5;k.shadow.normalBias=.02;k.shadow.bias=-.0004
+    s.add(new T.HemisphereLight('#ececff','#1b1b26',.95))
+    const k=new T.DirectionalLight('#fffaf5',3);k.position.set(-2.2,4.2,2.6);k.castShadow=true;k.shadow.mapSize.set(1024,1024);k.shadow.radius=5;k.shadow.normalBias=.02;k.shadow.bias=-.0004
     Object.assign(k.shadow.camera,{left:-1.7,right:1.7,top:1.9,bottom:-1.4,near:1,far:9});s.add(k);this.key=k;s.add(k.target);this.rims=[]
-    for(const[c,i,a]of[['#ff4a12',5.5,152],['#ff8a3a',3.2,-140]]){const l=new T.DirectionalLight(c,i);s.add(l);this.rims.push([l,a])}
+    for(const[c,i,a]of[['#7a6bff',7.5,152],['#cfcaff',3.2,-140]]){const l=new T.DirectionalLight(c,i);s.add(l);this.rims.push([l,a])}
     const fl=new T.Mesh(new T.PlaneGeometry(12,12),new T.ShadowMaterial({color:'#000',opacity:.6}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;s.add(fl)
     this.g=new T.Group();s.add(this.g)
     this.b=new Body(data);this.g.add(this.b.mesh)
@@ -23,15 +23,15 @@ export class Stage{
     const mat=M('#1d1c1e',.95),dark=M('#2a2a2d',.5,.3),pad=M('#3a3839',.7),steel=M('#a5a3a3',.35,.7),black=M('#111113',.5)
     const flat=(n,w,l,z)=>add(n,box(w,.012,l,mat,[0,-.004,z]))
     add('step',box(.62,.46,.42,pad,[0,.23,.33]))
-    add('backwall',box(1.7,2.25,.06,M('#3b3636',.95),[0,1.125,-.205])).children[0].castShadow=false
+    add('backwall',box(1.7,2.25,.06,M('#33343c',.95),[0,1.125,-.205])).children[0].castShadow=false
     add('flatbench',box(.3,.08,1.25,pad,[0,.42,-.2]),box(.06,.38,.06,steel,[0,.19,-.7]),box(.06,.38,.06,steel,[0,.19,.3]),box(.42,.04,.06,steel,[0,.02,-.7]),box(.42,.04,.06,steel,[0,.02,.3]))
     add('seat',box(.38,.08,.36,pad,[0,.425,-.02]),box(.08,.38,.08,steel,[0,.19,-.02]),box(.4,.04,.4,dark,[0,.02,-.02]),box(.5,.09,.12,pad,[0,.71,.27]),box(.05,.66,.05,steel,[0,.33,.33]))
     add('box',box(.46,.44,.42,pad,[0,.22,-.07]))
     const db=add('db');this.db=[0,1].map(()=>{const g=new T.Group(),rod=cyl(.014,.2,steel,[0,0,0]);g.add(rod,...[-1,1].flatMap(q=>[cyl(.052,.05,black,[0,q*.085,0]),cyl(.044,.02,dark,[0,q*.118,0])]));g.traverse(x=>{if(x.isMesh)x.castShadow=true});db.add(g);return g})
-    const bd=add('band');this.band=[0,1].map(()=>{const c=new T.Mesh(new T.CylinderGeometry(.008,.008,1,10),M('#ff5a1f',.6));c.castShadow=true;bd.add(c);return c})
+    const bd=add('band');this.band=[0,1].map(()=>{const c=new T.Mesh(new T.CylinderGeometry(.008,.008,1,10),M('#7a6bff',.6));c.castShadow=true;bd.add(c);return c})
     flat('mat',.72,1.75,0);flat('long',.72,2.15,-.05);flat('wide',1.5,1.15,-.24)
     add('bench',box(.42,.07,1.0*.42,pad,[0,.425,-.78]),...[-1,1].flatMap(x=>[-1,1].map(z=>box(.035,.39,.035,steel,[x*.17,.195,-.78+z*.16]))))
-    const wm=M('#3b3636',.95);wm.transparent=true;this.wm=wm;add('wall',box(1.7,2.25,.06,wm,[0,1.125,.455])).children[0].castShadow=false
+    const wm=M('#33343c',.95);wm.transparent=true;this.wm=wm;add('wall',box(1.7,2.25,.06,wm,[0,1.125,.455])).children[0].castShadow=false
     const rim=new T.Mesh(new T.TorusGeometry(.165,.022,16,56),black),disc=cyl(.16,.03,dark,[0,0,0],Math.PI/2),hub=cyl(.04,.036,steel,[0,0,0],Math.PI/2)
     const pl=add('plate',rim,disc,hub);pl.position.set(0,.785,-.41)
     const cab=add('cable',box(.09,2.2,.09,dark,[0,1.1,1.05]),box(.7,.05,.5,dark,[0,.025,1.05]),box(.07,.07,.42,dark,[0,2.16,.88]),cyl(.055,.035,steel,[0,2.08,.7],0,Math.PI/2),

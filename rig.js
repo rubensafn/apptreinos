@@ -35,7 +35,7 @@ export class Body{
     const m=new Uint8Array(bytes(d.mu))
     for(let k=0;k<4;k++){const a=new Uint8Array(d.n*4);for(let i=0;i<d.n;i++)for(let c=0;c<4;c++)a[i*4+c]=m[i*16+k*4+c];g.setAttribute('mu'+k,new T.BufferAttribute(a,4,true))}
     g.computeVertexNormals()
-    this.uni={uA:{value:new T.Matrix4()},uB:{value:new T.Matrix4()},uAb:{value:new T.Vector2(1,1)},uSpot:{value:new T.Vector3(0,.1,0)},uSplit:{value:J.sp3.y+.005},uHot:{value:new T.Color('#ff5a1f')},uWaist:{value:J.root.y+.075},uHem:{value:J.knL.y+.17}}
+    this.uni={uA:{value:new T.Matrix4()},uB:{value:new T.Matrix4()},uAb:{value:new T.Vector2(1,1)},uSpot:{value:new T.Vector3(0,.1,0)},uSplit:{value:J.sp3.y+.005},uHot:{value:new T.Color('#ff2f3d')},uWaist:{value:J.root.y+.075},uHem:{value:J.knL.y+.17}}
     this.w=[this.uni.uA.value.elements,this.uni.uB.value.elements];this.w.forEach(w=>w.fill(0));this.goal=[new Float32Array(16),new Float32Array(16)]
     const mat=new T.MeshStandardMaterial({color:'#726c69',roughness:.44,metalness:0})
     mat.onBeforeCompile=s=>{Object.assign(s.uniforms,this.uni)
@@ -46,7 +46,7 @@ export class Body{
         float s1=smoothstep(uHem-.0015,uHem+.0015,vR.y)*(1.-smoothstep(uWaist-.0015,uWaist+.0015,vR.y))*step(ax,.27);
         float band=s1*smoothstep(uWaist-.012,uWaist-.010,vR.y);
         diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.012,.012,.013),s1);
-        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.9,.16,.02),band);
+        diffuseColor.rgb=mix(diffuseColor.rgb,vec3(.2,.15,1.),band);
         diffuseColor.rgb=mix(diffuseColor.rgb,uHot,h*mix(1.,.8,s1));
         `)
        .replace('#include <emissivemap_fragment>','#include <emissivemap_fragment>\ntotalEmissiveRadiance+=uHot*h*.55;')}
