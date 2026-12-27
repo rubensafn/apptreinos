@@ -1,0 +1,17 @@
+import {chromium} from 'playwright-core';import http from 'http';import fs from 'fs';import path from 'path';import {execSync} from 'child_process'
+const R='/tmp/pwa';fs.rmSync(R,{recursive:true,force:true});execSync(`cp -r /home/claude/apptreinos ${R}`)
+const MT={'.js':'text/javascript','.html':'text/html','.css':'text/css','.svg':'image/svg+xml','.png':'image/png','.webp':'image/webp','.jpg':'image/jpeg','.woff2':'font/woff2','.json':'application/json','.webmanifest':'application/manifest+json'};let up=true,ext=[]
+const s=http.createServer((q,r)=>{if(!up)return q.destroy();const u=decodeURIComponent(q.url.split('?')[0]),f=path.join(R,path.normalize(u==='/'?'/index.html':u));try{const b=fs.readFileSync(f);r.setHeader('content-type',MT[path.extname(f)]||'application/octet-stream');r.end(b)}catch{console.log('404',u);r.statusCode=404;r.end()}}).listen(8231)
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox','--use-angle=swiftshader','--enable-unsafe-swiftshader']})
+const c=await b.newContext({viewport:{width:393,height:852},isMobile:true,hasTouch:true,deviceScaleFactor:2}),O='/home/claude/sheets/',U='http://localhost:8231/'
+await c.addInitScript(()=>{Object.defineProperty(navigator,'standalone',{get:()=>true});addEventListener('DOMContentLoaded',()=>{const s=document.createElement('style');s.textContent=':root{--sb:34px!important}';document.head.append(s)})})
+const p=await c.newPage();p.on('pageerror',e=>console.log('ERRO',e.message));p.on('request',q=>{if(!q.url().startsWith(U)&&!q.url().startsWith('data:'))ext.push(q.url())})
+await p.goto(U);await p.waitForFunction('window.__S',null,{timeout:60000});await p.evaluate(()=>navigator.serviceWorker.ready);await p.waitForTimeout(2500)
+console.log('app?',await p.evaluate(()=>document.documentElement.className),'cache',await p.evaluate(async()=>{const k=await caches.keys();return k+' '+(await(await caches.open(k[0])).keys()).length}));await p.screenshot({path:O+'p1.png'})
+up=false;await p.goto(U+'#s-r-tibial');await p.reload();await p.waitForFunction('window.__S',null,{timeout:60000});await p.waitForTimeout(3300)
+console.log('SEM INTERNET ok. imagens quebradas:',await p.evaluate(()=>[...document.images].filter(i=>i.complete&&!i.naturalWidth).length),'fontes',await p.evaluate(()=>document.fonts.check('800 20px Anybody')+' '+document.fonts.check('16px Archivo')));await p.screenshot({path:O+'p2.png'})
+await p.click('.acts [data-s]');await p.waitForTimeout(1300);await p.screenshot({path:O+'p3.png'});await p.click('#back');await p.waitForTimeout(500)
+up=true;fs.appendFileSync(R+'/style.css','\n/* v2 */');execSync('python3 tools/pwa-build.py',{cwd:R});await p.evaluate(async()=>{(await navigator.serviceWorker.getRegistration()).update()});await p.waitForSelector('#nova',{timeout:60000});await p.waitForTimeout(700);await p.screenshot({path:O+'p4.png'})
+await Promise.all([p.waitForEvent('load'),p.click('#nova .cta')]);await p.waitForFunction('window.__S');await p.waitForTimeout(1200);console.log('atualizou:',await p.evaluate(async()=>(await(await fetch('style.css')).text()).includes('/* v2 */')),'caches',await p.evaluate(()=>caches.keys()),'aviso some:',!(await p.$('#nova')))
+await p.click('#tm');await p.waitForTimeout(800);console.log('cor da barra no claro',await p.evaluate(()=>document.getElementById('tc').content));console.log('pedidos externos',ext)
+await b.close();s.close()

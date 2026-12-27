@@ -1,0 +1,24 @@
+import {chromium} from 'playwright-core';import http from 'http';import fs from 'fs';import path from 'path'
+const MT={'.js':'text/javascript','.html':'text/html','.json':'application/json','.css':'text/css','.svg':'image/svg+xml','.webp':'image/webp','.jpg':'image/jpeg','.png':'image/png'}
+const srv=http.createServer((q,r)=>{const u=q.url.split('?')[0],f=(process.env.R||'site')+(u==='/'?'/index.html':u);try{const b=fs.readFileSync(f);r.setHeader('content-type',MT[path.extname(f)]);r.end(b)}catch{r.statusCode=404;r.end()}}).listen(8123)
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader','--no-sandbox']})
+const B=f=>fs.readFileSync('/tmp/f/node_modules/@fontsource-variable/'+f).toString('base64'),FC=`@font-face{font-family:Anybody;font-weight:400 900;font-stretch:50% 150%;src:url(data:font/woff2;base64,${B('anybody/files/anybody-latin-standard-normal.woff2')})}@font-face{font-family:Archivo;font-weight:400 800;src:url(data:font/woff2;base64,${B('archivo/files/archivo-latin-wght-normal.woff2')})}`
+const mk=async o=>{const c=await b.newContext(o);await c.route('**/fonts.googleapis.com/**',r=>r.fulfill({contentType:'text/css',body:FC}));const p=await c.newPage();p.on('console',m=>m.type()==='error'&&console.log(m.text().slice(0,300)));p.on('pageerror',e=>console.log('ERR',e.stack.slice(0,400)));await c.route('**/cdn.jsdelivr.net/**',r=>r.fulfill({path:'node_modules/three/build/three.module.min.js',contentType:'text/javascript',headers:{'access-control-allow-origin':'*'}}));return p}
+const U='http://localhost:8123/',O='/home/claude/sheets/'
+
+const mock=`(()=>{const S=JSON.parse(localStorage.getItem('__srv')||'{}'),w=()=>localStorage.setItem('__srv',JSON.stringify(S));window.claude={use:async n=>n==='user'?{id:async()=>'u1'}:n==='db'?{doc:p=>({set:async v=>{if(p.split('/').length%2)throw Error('path '+p);S[p]=v;w()},delete:async()=>{delete S[p];w()}}),collection:c=>({get:async()=>({metadata:{fromCache:false},docs:Object.keys(S).filter(k=>k.startsWith(c+'/')).map(k=>({id:k.split('/').pop(),data:()=>Object.freeze(S[k])}))})})}:null}})()`
+
+const m=await mk({viewport:{width:390,height:844},hasTouch:true,isMobile:true});await m.addInitScript(mock);await m.goto(U);await m.waitForFunction('window.__S');await m.waitForTimeout(1200)
+const go=async(h,t=900)=>{await m.evaluate(h=>location.hash=h,h);await m.waitForTimeout(t);const w=await m.evaluate('document.documentElement.scrollWidth');if(w>390)console.log('LARGO',h,w)}
+let n=1;const shot=async(y=0)=>{await m.evaluate(y=>scrollTo(0,y),y);await m.waitForTimeout(500);await m.screenshot({path:O+'k'+(n++)+'.png'})}
+m.on('pageerror',e=>console.log('ERRO',e.message));await shot();await shot(620);
+await m.evaluate(()=>scrollTo(0,0));const ck=await m.$('[data-ck]');await ck.scrollIntoViewIfNeeded();await ck.click();await m.waitForTimeout(230);await m.screenshot({path:O+'k'+(n++)+'.png'});await m.waitForTimeout(700)
+await go('treinos',1500);await shot();await go('s-r-tibial',3200);await shot();await go('exercicios',1300);await shot()
+await m.click('#tm');await m.waitForTimeout(900);console.log('tema',await m.evaluate('document.documentElement.dataset.t'));await go('hoje',1300);await shot();await go('treinos',1300);await shot();await go('s-r-tibial',3200);await shot(300);await go('evolucao',1600);await shot();await go('perfil',1300);await shot()
+await m.evaluate(()=>{localStorage['pique.opts']='{"r-pescoco":{"t":3,"v":1}}'});await go('s-r-pescoco',1300);await m.reload();await m.waitForFunction('window.__S');await m.waitForTimeout(1300);console.log('tema apos recarregar',await m.evaluate('document.documentElement.dataset.t'));await m.click('.acts [data-s]');await m.waitForTimeout(1100);await m.click('#rs');await m.waitForTimeout(5200);await m.screenshot({path:O+'k12.png'});await m.click('#rn');await m.waitForTimeout(1300);await m.screenshot({path:O+'k13.png'})
+for(let i=0;i<90;i++){await m.waitForTimeout(300);if(await m.isVisible('#done'))break;if(await m.evaluate(()=>/pronto/.test(document.getElementById('rn')?.textContent||'')))await m.click('#rn')}
+await m.waitForTimeout(1900);await m.screenshot({path:O+'k14.png'});await m.click('#dx');n=15
+await go('perfil',900);await m.click('.sol');await m.waitForTimeout(900);await go('ex-quadril',1800);await shot();await go('corrida',1500);await shot()
+for(const id of ['s-z-tudo','s-f-joelho','s-superiores','s-abspesado','montar','plano','areas'])await go(id,300)
+const d=await mk({viewport:{width:1280,height:800}});d.on('pageerror',e=>console.log('ERRO',e.message));await d.goto(U);await d.waitForFunction('window.__S');await d.waitForTimeout(2000);await d.screenshot({path:O+'k17.png'});await d.click('#tm');await d.goto(U+'#s-z-lado');await d.waitForTimeout(3300);await d.screenshot({path:O+'k18.png'})
+await b.close();srv.close()

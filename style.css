@@ -255,3 +255,17 @@ h1{font-weight:800;letter-spacing:-.02em}h2{font-weight:750}.hc h2{letter-spacin
 @media(min-width:900px){#nav{border-radius:99px;padding:5px}#nav a{height:46px;border-radius:23px}#nav svg{width:19px;height:19px;padding:0}#bg::after{width:88vw;height:80%}#ind{border-radius:23px}}
 @media(prefers-reduced-transparency:reduce){.glass,.card,#nav,#toast{background:var(--solid);backdrop-filter:none;-webkit-backdrop-filter:none}}
 @media(max-width:899px){#nav a{font-size:10.5px}}
+/* fundo chapado: só três listras da marca, pequenas, no canto; andam de leve quando muda a seção.
+   vidro só no que flutua por cima do conteúdo (menu, aviso, botões do 3D); cartão é superfície lisa */
+:root,html[data-t=dark]{--faixa:#25242f;--carta:#26272e}
+html[data-t=light]{--faixa:#e5e2f3;--carta:#fff}
+#bg{position:absolute;inset:0 0 auto;height:230px}
+#bg::before{display:none}
+#bg::after{inset:76px 0 auto auto;width:150px;height:84px;clip-path:polygon(20% 0,29% 0,14% 100%,5% 100%,20% 0,40% 0,58% 0,43% 100%,25% 100%,40% 0,69% 0,97% 0,82% 100%,54% 100%,69% 0,20% 0);transform:translateX(-6px);transition:transform .7s var(--out),background-color .35s}
+#bg[data-b=corrida]::after{transform:translateX(-22px)}#bg[data-b=treinos]::after{transform:translateX(-38px)}#bg[data-b=exercicios]::after{transform:translateX(-54px)}#bg[data-b=evolucao]::after{transform:translateX(-70px)}#bg[data-b=perfil]::after{transform:translateX(8px)}
+.card,details.dy{background:var(--carta);backdrop-filter:none;-webkit-backdrop-filter:none}
+.tile img,.ar img,.li img{background:var(--carta)}
+.grid{align-items:start}
+.logo svg{height:28.5px}
+#stage::before{display:none}#stage::after{inset:auto 0 0 auto;width:62%;height:46%}
+@media(min-width:900px){#bg{height:300px}#bg::after{top:92px;right:max(24px,calc((100vw - 1180px)/2));width:260px;height:150px}}

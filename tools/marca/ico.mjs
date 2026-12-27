@@ -1,0 +1,2 @@
+import {chromium} from 'playwright-core';import fs from 'fs'
+const b=await chromium.launch({executablePath:'/usr/bin/google-chrome',args:['--no-sandbox']}),p=await b.newPage({viewport:{width:512,height:512}});await p.setContent('<style>body{margin:0}svg{width:512px;height:512px;display:block}</style>'+fs.readFileSync('site/icon.svg','utf8'));await p.screenshot({path:'site/icon.png'});await b.close()
