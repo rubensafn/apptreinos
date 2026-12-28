@@ -3,7 +3,7 @@
 <title>Pique</title>
 <meta name="description" content="Treinos de alongamento, ABS, academia e corrida com execução em 3D.">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" id="tc" content="#33296b"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pique">
+<meta name="theme-color" id="tc" content="#1e1c2a"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Pique">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon.svg"><link rel="apple-touch-icon" sizes="180x180" href="icon-180.png">
 <link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:667px) and (-webkit-device-pixel-ratio:2) and (orientation:portrait)" href="splash/375x667-2.png">
 <link rel="apple-touch-startup-image" media="(device-width:375px) and (device-height:812px) and (-webkit-device-pixel-ratio:3) and (orientation:portrait)" href="splash/375x812-3.png">
@@ -19,17 +19,16 @@
 <link rel="stylesheet" href="lib/fonts.css">
 <link rel="stylesheet" href="style.css"><link rel="stylesheet" href="pwa.css">
 <script type="importmap">{"imports":{"three":"./lib/three.js"}}</script>
-<script>try{document.documentElement.dataset.t=JSON.parse(localStorage['pique.theme']||'"dark"')}catch(e){document.documentElement.dataset.t='dark'}if(document.documentElement.dataset.t==='light')document.getElementById('tc').content='#cdc4fb'</script>
+<script>try{document.documentElement.dataset.t=JSON.parse(localStorage['pique.theme']||'"dark"')}catch(e){document.documentElement.dataset.t='dark'}if(document.documentElement.dataset.t==='light')document.getElementById('tc').content='#ececf2'</script>
 </head><body>
 <div id="bg" data-b="hoje" aria-hidden="true"></div>
-<button id="up" class="ib glass" aria-label="Voltar" hidden></button>
-<header id="top"><a class="logo" href="#hoje" aria-label="Início"></a>
+<header id="top"><div class="esq"><button id="up" class="volta" aria-label="Voltar" hidden></button><a class="logo" href="#hoje" aria-label="Início"></a></div>
 <nav id="menu" aria-label="Seções"></nav>
 <div class="dir"><button id="tm" class="ib glass" aria-label="Trocar entre claro e escuro"></button><a class="ava glass" href="#perfil" aria-label="Perfil e relógio">RN</a></div></header>
 <main id="app"></main>
 <section id="player" hidden>
   <div id="stage"><div class="slot" id="slotPlay"></div>
-    <div class="ptop"><button class="ib glass" id="back" aria-label="Voltar"></button><div class="ttl"><h1 id="pName"></h1><p id="pMeta"></p></div><button class="ib glass" id="fav" aria-label="Salvar exercício"></button></div>
+    <div class="ptop"><button class="volta" id="back" aria-label="Voltar"></button><div class="ttl"><h1 id="pName"></h1><p id="pMeta"></p></div><button class="ib glass" id="fav" aria-label="Salvar exercício"></button></div>
     <div id="count" hidden></div><div class="cams glass" id="cams" role="group" aria-label="Ângulo da câmera"></div></div>
   <div id="panel"><div id="run"></div><p id="cue"></p>
     <input type="range" id="scrub" min="0" max="999" value="0" aria-label="Posição do movimento">
@@ -38,6 +37,7 @@
 </section>
 <div id="view"><canvas id="cv" aria-label="Demonstração em 3D. Arraste para girar."></canvas><svg id="ov" aria-hidden="true"></svg><p id="load">Carregando o 3D</p></div>
 <div id="done" role="dialog" aria-label="Treino feito" hidden></div>
+<button id="topo" aria-label="Voltar ao topo"></button>
 <div id="toast" role="status" hidden></div>
 <script type="module" src="app.js"></script><script type="module" src="pwa.js"></script>
 </body></html>
