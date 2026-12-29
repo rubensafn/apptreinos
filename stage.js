@@ -11,7 +11,7 @@ export class Stage{
     s.add(new T.HemisphereLight('#ececff','#1b1b26',.95))
     const k=new T.DirectionalLight('#fffaf5',3);k.position.set(-2.2,4.2,2.6);k.castShadow=true;k.shadow.mapSize.set(1024,1024);k.shadow.radius=5;k.shadow.normalBias=.02;k.shadow.bias=-.0004
     Object.assign(k.shadow.camera,{left:-1.7,right:1.7,top:1.9,bottom:-1.4,near:1,far:9});s.add(k);this.key=k;s.add(k.target);this.rims=[]
-    for(const[c,i,a]of[['#7a6bff',7.5,152],['#cfcaff',3.2,-140]]){const l=new T.DirectionalLight(c,i);s.add(l);this.rims.push([l,a])}
+    for(const[c,i,a]of[['#8c46ff',7.5,152],['#ddc9ff',3.2,-140]]){const l=new T.DirectionalLight(c,i);s.add(l);this.rims.push([l,a])}
     const fl=new T.Mesh(new T.PlaneGeometry(12,12),new T.ShadowMaterial({color:'#000',opacity:.6}));fl.rotation.x=-Math.PI/2;fl.receiveShadow=true;s.add(fl)
     this.g=new T.Group();s.add(this.g)
     this.b=new Body(data);this.g.add(this.b.mesh)
@@ -28,7 +28,7 @@ export class Stage{
     add('seat',box(.38,.08,.36,pad,[0,.425,-.02]),box(.08,.38,.08,steel,[0,.19,-.02]),box(.4,.04,.4,dark,[0,.02,-.02]),box(.5,.09,.12,pad,[0,.71,.27]),box(.05,.66,.05,steel,[0,.33,.33]))
     add('box',box(.46,.44,.42,pad,[0,.22,-.07]))
     const db=add('db');this.db=[0,1].map(()=>{const g=new T.Group(),rod=cyl(.014,.2,steel,[0,0,0]);g.add(rod,...[-1,1].flatMap(q=>[cyl(.052,.05,black,[0,q*.085,0]),cyl(.044,.02,dark,[0,q*.118,0])]));g.traverse(x=>{if(x.isMesh)x.castShadow=true});db.add(g);return g})
-    const bd=add('band');this.band=[0,1].map(()=>{const c=new T.Mesh(new T.CylinderGeometry(.008,.008,1,10),M('#7a6bff',.6));c.castShadow=true;bd.add(c);return c})
+    const bd=add('band');this.band=[0,1].map(()=>{const c=new T.Mesh(new T.CylinderGeometry(.008,.008,1,10),M('#8c46ff',.6));c.castShadow=true;bd.add(c);return c})
     flat('mat',.72,1.75,0);flat('long',.72,2.15,-.05);flat('wide',1.5,1.15,-.24)
     add('bench',box(.42,.07,1.0*.42,pad,[0,.425,-.78]),...[-1,1].flatMap(x=>[-1,1].map(z=>box(.035,.39,.035,steel,[x*.17,.195,-.78+z*.16]))))
     const wm=M('#33343c',.95);wm.transparent=true;this.wm=wm;add('wall',box(1.7,2.25,.06,wm,[0,1.125,.455])).children[0].castShadow=false

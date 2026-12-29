@@ -7,7 +7,7 @@ const P0={home:'M4 11l8-7 8 7v9h-5v-6H9v6H4z',run:'M13 4l-7 10h5l-1 6 8-11h-5z',
 const ic=k=>`<svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="${P0[k]}"/></svg>`
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
 const store={get(k,d){try{return JSON.parse(localStorage.getItem('pique.'+k))??d}catch{return d}},set(k,v){try{localStorage.setItem('pique.'+k,JSON.stringify(v))}catch{}}}
-const now=()=>new Date(),T=()=>iso(now()),COR={corrida:'#7a6bff',academia:'#b3a9ff',abs:'#ff4b5c',along:'#8f94a8',base:'#4f8dff'}
+const now=()=>new Date(),T=()=>iso(now()),COR={corrida:'#8c46ff',academia:'#c8a2ff',abs:'#ff4b5c',along:'#8f94a8',base:'#4f8dff'}
 let home=store.get('home',null)||D.preset(2),mine=store.get('log',[]),demo=store.get('demo',false),favs=store.get('favs',[]),kgs=store.get('kg',{}),own=store.get('own',[]),dias=store.get('dias',{})
 const sug={dist:10,date:iso(add(monday(now()),6+7*9)),days:3,t5:1680,km:13,start:iso(add(monday(now()),demo?-49:0))}
 let cfg=store.get('cfg',null)||sug,PL=D.plan(cfg),ex=[]

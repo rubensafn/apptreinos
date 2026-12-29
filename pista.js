@@ -6,7 +6,7 @@ const TX='.lead h1,.lead p,.hd h2,.hd a,.hd span,.ar b,.tile b,.tile small,.sub,
 const LUZ={pc:[{raia:2,v:.55,n:420,p:.62,f:1,c:0},{raia:4,v:.8,n:260,p:.4,f:.7,c:1},{raia:0,v:.4,n:340,p:.86,f:.6,c:0}],cel:[{raia:2,v:.5,n:200,p:.5,f:.9,c:0},{raia:4,v:.75,n:130,p:.8,f:.6,c:1}]}
 /* só três raias desenhadas, e elas somem conforme a pessoa desce pro conteúdo: fundo é moldura, não assunto */
 const VE=[0,2,4]
-const COR={dark:['#8b78ff','#b9adff','#8436ff'],light:['#6a4dff','#9a88ff','#4c00bc']}
+const COR={dark:['#a066ff','#cba6ff','#a566ff'],light:['#7429ea','#a566ff','#6a1fe0']}
 let W=0,A=0,L=[],R=[],luzes=[],x=scrollY,ent=0,on=0,t0=0,ate=0
 const ponto=(q,s)=>{const{x,y,w,h,r}=q,a=w-2*r,b=h-2*r,c=Math.PI*r/2,P=2*(a+b)+4*c;s=(s%P+P)%P;const k=(cx,cy,g0)=>{const t=g0+s/r;return[cx+Math.cos(t)*r,cy+Math.sin(t)*r]}
   if(s<a)return[x+r+s,y];s-=a;if(s<c)return k(x+w-r,y+r,-Math.PI/2);s-=c;if(s<b)return[x+w,y+r+s];s-=b;if(s<c)return k(x+w-r,y+h-r,0);s-=c;if(s<a)return[x+w-r-s,y+h];s-=a;if(s<c)return k(x+r,y+h-r,Math.PI/2);s-=c;if(s<b)return[x,y+h-r-s];s-=b;return k(x+r,y+r,Math.PI)}
