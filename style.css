@@ -1,7 +1,7 @@
 :root{color-scheme:dark;--bg:#0d0a09;--card:rgb(var(--g)/.62);--solid:#1c1715;--ink:#faf6f3;--mut:#b5aaa4;--or:#7a6bff;--or2:#a99eff;--line:rgb(var(--w)/.1);--st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
 *{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}[hidden]{display:none!important}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.45 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
-#bg{position:absolute;inset:0 0 auto;height:620px;z-index:-1;background:linear-gradient(rgba(13,10,9,.35),var(--bg)),url(fig/ember.jpg) center/cover;opacity:.75}
+
 h1,h2,h3,p,ul,ol{margin:0;padding:0}ul,ol{list-style:none}
 h1{font-size:clamp(31px,8.4vw,46px);font-weight:800;line-height:1.03;letter-spacing:-.035em;text-wrap:balance}h2{font-size:22px;font-weight:750;letter-spacing:-.025em;line-height:1.15}h3{font-size:17px;font-weight:700;letter-spacing:-.015em;line-height:1.25}
 .mut{color:var(--mut)}.sm{font-size:14px}a{color:inherit;text-decoration:none}
@@ -94,8 +94,8 @@ details.dy{border-radius:20px;margin-bottom:8px;padding:0;overflow:hidden}.dy su
 
 /* foto real ocupando a tela, vidro leve por cima */
 body{background:#0a0b10}:root{--bg:#0b0c11;--mut:#c3c4cd;--line:rgb(var(--w)/.14)}
-#bg{position:fixed;inset:0;height:auto;opacity:1;background:#0a0b10 center/cover;transition:background-image .4s}
-#bg::after{content:"";position:absolute;inset:0;background:linear-gradient(rgba(8,9,14,.28),rgba(8,9,14,.5) 45%,rgba(8,9,14,.72))}
+
+
 
 .glass,.card{background:linear-gradient(135deg,rgb(var(--w)/.12),rgb(var(--w)/.03) 55%,rgb(var(--w)/.07)),rgb(var(--g)/.36);backdrop-filter:blur(16px) saturate(1.35);-webkit-backdrop-filter:blur(16px) saturate(1.35)}
 .lead p{color:var(--soft)}
@@ -116,7 +116,7 @@ body{background:#0a0b10}:root{--bg:#0b0c11;--mut:#c3c4cd;--line:rgb(var(--w)/.14
 .bp{display:flex;justify-content:space-between;align-items:center;width:100%;margin-top:12px;font-weight:500;font-size:14.5px;color:var(--soft)}.bp i{width:48px;height:29px;border-radius:29px;background:rgb(var(--w)/.18);position:relative;transition:background .2s}.bp i::after{content:"";position:absolute;width:23px;height:23px;left:3px;top:3px;border-radius:50%;background:#fff;transition:transform .2s}.bp[aria-pressed=true] i{background:var(--or)}.bp[aria-pressed=true] i::after{transform:translateX(19px)}
 @media(min-width:760px){.ag{grid-template-columns:repeat(7,minmax(0,1fr))}.zs{grid-template-columns:repeat(3,1fr)}.mn{width:116px;height:116px;top:20px;right:20px}.cv .mn{width:92px;height:92px;top:14px;right:14px}.hc::before{background:linear-gradient(90deg,rgba(9,8,10,.88),rgba(9,8,10,.05) 70%)}.hc{background-position:50% 32%}}
 @media(min-width:900px){.sg{display:grid;grid-template-columns:1fr 1fr;gap:26px;align-items:start}#opt{margin-top:6px}.sg .li{grid-template-columns:1fr}#count.work,#count.rest{bottom:110px;right:36px;font-size:120px}}
-#bg::after{background:linear-gradient(rgba(8,9,14,.12),rgba(8,9,14,.3) 45%,rgba(8,9,14,.55))}#bg{filter:brightness(1.25)}.lead h1,.lead p,.hd h2{text-shadow:0 1px 14px rgba(0,0,0,.55)}
+.lead h1,.lead p,.hd h2{text-shadow:0 1px 14px rgba(0,0,0,.55)}
 #tk{flex-wrap:nowrap;gap:6px}#tk button{padding:0 13px;font-size:14px;white-space:nowrap}@media(min-width:900px){#opt{grid-template-columns:1fr}}
 
 /* ---- tipografia de painel, vidro laranja, contornos e movimento ---- */
@@ -188,10 +188,10 @@ html{background:var(--bg)}body{background:none}
 h1{font-weight:800;letter-spacing:-.02em}h2{font-weight:750}.hc h2{letter-spacing:-.025em}
 
 /* fundo chapado com as listras da marca, nítidas: é o que faz o vidro aparecer */
-#bg{background:var(--bg);filter:none;overflow:hidden;transition:background-color .35s}
-#bg::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(104deg,var(--fio) 0 2px,transparent 2px 15px,var(--fio) 15px 20px,transparent 20px 35px,var(--fio) 35px 46px,transparent 46px 92px)}
-#bg::after{content:"";inset:-6% auto auto 0;width:max(118vw,760px);height:62%;background:var(--faixa);clip-path:polygon(20% 0,26% 0,12.500% 100%,6.500% 100%,20% 0,31% 0,41% 0,27.500% 100%,17.500% 100%,31% 0,46% 0,63% 0,49.500% 100%,32.500% 100%,46% 0,20% 0);transition:transform .8s var(--out),background-color .35s;transform:translateX(34%)}
-#bg[data-b=corrida]::after{transform:translateX(14%)}#bg[data-b=treinos]::after{transform:translateX(44%)}#bg[data-b=exercicios]::after{transform:translateX(2%)}#bg[data-b=evolucao]::after{transform:translateX(26%)}#bg[data-b=perfil]::after{transform:translateX(50%)}
+
+
+
+
 
 /* vidro fosco */
 .glass,.card,#toast,.mn{background:var(--vidro);backdrop-filter:blur(13px) saturate(1.7);-webkit-backdrop-filter:blur(13px) saturate(1.7)}
@@ -304,20 +304,17 @@ html[data-t=light]{--neon:#6a4dff;--fio2:rgb(106 77 255/.62);--luz:0 2px 14px rg
 /* topo: vidro roxo que acompanha a rolagem. O vidro fica no ::before, porque o menu fixo do celular mora aqui dentro */
 #top{position:sticky;top:calc(var(--st) + 8px);z-index:30;width:calc(100% - 20px);max-width:1400px;margin:calc(var(--st) + 8px) auto 0;padding:0 10px 0 16px;height:60px}
 #top::before{content:"";position:absolute;inset:0;border-radius:30px;background:var(--vr);border:1.5px solid var(--vrb);backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),var(--luz);transition:box-shadow .3s}#top.rol::before{box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 10px 26px rgb(10 6 30/.34),var(--luz2)}
-.esq,.dir{position:relative;display:flex;align-items:center}.esq{gap:12px}.dir{gap:8px}.logo{min-height:44px}.logo svg{height:26px;display:block}html[data-t=dark] .logo{--or:#b9adff}html[data-t=light] .logo{--or:#5a3df0}
+.esq,.dir{position:relative;display:flex;align-items:center}.esq{gap:12px}.dir{gap:8px}.logo{min-height:44px}.logo svg{height:20.5px;display:block;overflow:visible}html[data-t=dark] .logo{--or:#b9adff}html[data-t=light] .logo{--or:#5a3df0}
 #top .ib,#top .ava{width:40px;height:40px;min-height:0;background:rgb(255 255 255/.1);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:var(--vrb);box-shadow:none}html[data-t=light] #top .ib,html[data-t=light] #top .ava{background:rgb(255 255 255/.5)}
 /* voltar: menor que a marca, neon, com área de toque de 44px */
 .volta{position:relative;flex:none;width:30px;height:30px;min-height:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#9a88ff,#6a4dff);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 0 14px rgb(122 92 255/.85);animation:pop .4s var(--out) backwards;pointer-events:auto}.volta::after{content:"";position:absolute;inset:-8px}.volta svg.i{width:16px;height:16px;stroke-width:2.8;translate:-1px 0}
 .ptop{align-items:flex-start}.ptop .volta{margin:4px 0 0 2px;width:38px;height:38px}.ptop .volta svg.i{width:19px;height:19px}
-@media(max-width:359px){.logo svg{height:21px}.esq{gap:9px}}
+@media(max-width:359px){.logo svg{height:16.5px}.esq{gap:9px}}
 
 /* voltar ao topo */
 #topo{position:fixed;z-index:25;right:16px;bottom:calc(var(--sb)*.6 + 108px);width:46px;height:46px;border-radius:50%;display:grid;place-items:center;color:var(--ink);background:var(--vr);border:1.5px solid var(--vrb);backdrop-filter:blur(16px) saturate(1.8);-webkit-backdrop-filter:blur(16px) saturate(1.8);box-shadow:var(--luz2);opacity:0;visibility:hidden;transform:translateY(14px) scale(.8);transition:opacity .22s,transform .3s var(--mola),visibility .22s}#topo.on{opacity:1;visibility:visible;transform:none}
 html:is([data-tela=s],[data-tela=montar]) #topo{bottom:calc(var(--sb)*.6 + 172px)}html[data-tela=play] #topo{display:none}
 .acts{max-width:460px;margin-left:auto;margin-right:auto}
-
-/* menu de baixo no mesmo vidro roxo */
-:root,html[data-t=dark]{--mv:linear-gradient(rgb(104 82 226/.42),rgb(58 46 140/.62) 60%,rgb(44 36 104/.92));--mb:rgb(168 152 255/.42)}html[data-t=light]{--mv:linear-gradient(rgb(206 196 255/.62),rgb(214 206 255/.72) 60%,rgb(220 213 255/.94));--mb:rgb(106 77 255/.34)}
 
 /* semana e calendário */
 .sem{padding:14px}.wk{gap:4px}.wk .db,.cald .db{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:74px;padding:7px 0;border-radius:14px;color:var(--ink);transition:background-color .2s,box-shadow .2s}.db small{font-size:12px;font-weight:600;color:var(--mut);line-height:1}.db b{font:700 18px/1.1 var(--f)}.db .mk{display:flex;justify-content:center;flex-wrap:wrap;gap:3px;min-height:8px;max-width:40px}
@@ -351,7 +348,7 @@ html[data-t=dark] :is(.mk,.leg){filter:none}.db.pas b{color:var(--mut)}.wk .db.n
 
 /* computador: usa a largura do monitor e não corta cartão */
 #app{max-width:1400px;padding-left:18px;padding-right:18px}.lead{padding:26px 0 20px}
-@media(min-width:900px){#app{padding:14px 28px 80px}#top{width:calc(100% - 56px);margin-top:16px;top:12px;height:64px;padding:0 12px 0 22px;display:grid;grid-template-columns:1fr auto 1fr}#top::before{border-radius:32px}.dir{justify-self:end}.logo svg{height:28px}
+@media(min-width:900px){#app{padding:14px 28px 80px}#top{width:calc(100% - 56px);margin-top:16px;top:12px;height:64px;padding:0 12px 0 22px;display:grid;grid-template-columns:1fr auto 1fr}#top::before{border-radius:32px}.dir{justify-self:end}.logo svg{height:22px}
  #menu{position:relative;inset:auto;height:auto;pointer-events:auto}#menu .ond,#menu .k i,#menu .vd{display:none}#menu .fi{position:relative;inset:auto;max-width:none;gap:4px}#menu a{flex:none;height:44px;display:flex;align-items:center;gap:8px;padding:0 17px;border-radius:22px;transition:box-shadow .25s,background-color .25s}#menu .k{position:static;margin:0;width:20px;height:20px;transform:none!important}#menu svg.i{width:20px;height:20px}#menu span{position:static;font-size:14px}#menu [aria-current]{background:rgb(var(--ac)/.34);box-shadow:inset 0 0 0 1.5px var(--n2),0 0 18px rgb(var(--ac)/.6)}#menu [aria-current] svg{color:var(--ink)}@media(hover:hover){#menu a:hover:not([aria-current]){background:rgb(255 255 255/.1);color:var(--ink)}}
  .acts{bottom:20px}#toast{bottom:32px}#topo,html:is([data-tela=s],[data-tela=montar]) #topo{right:28px;bottom:28px;width:50px;height:50px}
  .hero{margin:-22px -28px;padding:22px 28px;scroll-padding:28px;gap:16px}.scr{margin-left:-28px;margin-right:-28px;padding-left:28px;padding-right:28px}
@@ -359,3 +356,19 @@ html[data-t=dark] :is(.mk,.leg){filter:none}.db.pas b{color:var(--mut)}.wk .db.n
  .wide{max-width:460px}.ars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:18px 14px}.todo{grid-template-columns:repeat(auto-fit,minmax(330px,1fr))}.cov{grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:18px}.ag{gap:20px 14px}}
 @media(min-width:1240px){.ars{grid-template-columns:repeat(13,minmax(0,1fr));gap:10px}.ars .ar b{font-size:12.5px}}
 html[data-t=light] :is(.hc,.cv)::after,html[data-t=light] :is(.hc,.cv) .mn{border-color:#8a75ff}
+
+/* ================= VIDRO NEUTRO E TOPO QUE SÓ APARECE AO ROLAR (28/12, noite) =================
+   a altura da marca é a do corpo das letras: a perna do Q sobra pra baixo e não entra no alinhamento */
+:root,html[data-t=dark]{--gl:linear-gradient(180deg,rgb(74 74 92/.46),rgb(40 40 52/.5));--glb:rgb(255 255 255/.2);--glh:rgb(255 255 255/.26);--glf:blur(16px) saturate(1.7)}
+html[data-t=light]{--gl:linear-gradient(180deg,rgb(255 255 255/.62),rgb(246 245 252/.56));--glb:rgb(28 24 66/.14);--glh:rgb(255 255 255/.95);--glf:blur(16px) saturate(1.7)}
+#menu .vd{backdrop-filter:var(--glf);-webkit-backdrop-filter:var(--glf)}
+#topo{background:var(--gl);border-color:var(--glb);backdrop-filter:var(--glf);-webkit-backdrop-filter:var(--glf);box-shadow:inset 0 1px 0 var(--glh),0 8px 22px rgb(8 6 20/.3)}
+#top{padding:0 8px;--e:8px;--d:0px}#top:has(#up:not([hidden])){--e:2px}
+#top::before,#top.rol::before{inset:5px 0;border-radius:25px;background:var(--gl);border:1px solid var(--glb);backdrop-filter:var(--glf);-webkit-backdrop-filter:var(--glf);box-shadow:inset 0 1px 0 var(--glh),0 10px 26px rgb(8 6 20/.3);transition:opacity .22s,transform .42s var(--out)}
+#top:not(.rol)::before{opacity:0;transform:translateY(-16px) scaleX(.96);visibility:hidden}
+#top .esq{transition:transform .42s var(--out);transform-origin:0 50%}#top .dir{transition:transform .42s var(--out);transform-origin:100% 50%}
+#top.rol .esq{transform:translateX(var(--e))}#top.rol .dir{transform:translateX(var(--d)) scale(.85)}#top .logo svg{transition:transform .42s var(--out);transform-origin:0 50%}#top.rol .logo svg{transform:scale(.88)}
+#top .ib,#top .ava{background:rgb(var(--w)/.09);border:1.5px solid rgb(var(--w)/.2)}html[data-t=light] #top .ib,html[data-t=light] #top .ava{background:rgb(255 255 255/.6);border-color:rgb(28 24 66/.16)}
+@media(max-width:899px){#tm{transition:opacity .2s,transform .3s var(--out),visibility .2s}#top.rol #tm{opacity:0;visibility:hidden;transform:scale(.6)}}
+@media(min-width:900px){#top{padding:0;--e:17px;--d:-8px}#top:has(#up:not([hidden])){--e:13px}#top::before,#top.rol::before{inset:4px 0;border-radius:28px}#top.rol .dir{transform:translateX(var(--d))}#top.rol .logo svg{transform:none}}
+@media(min-width:900px){#top{width:min(calc(100% - 56px),1344px)}}

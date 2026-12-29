@@ -16,7 +16,7 @@ export const sessions=[
  {id:'abscasa',k:'abs',n:'ABS forte em casa',tag:'Só o chão, 3 voltas',img:'prancha',v:3,x:['crunch','extensao','pranchalat','joelhos','prancha']},
  {id:'abspesado',k:'abs',n:'ABS na polia',tag:'Na academia, com carga',img:'cabo',serie:1,x:[s('polia',3,12),s('rotpolia',3,12),s('polianpe',3,12),s('obliquo',3,12)]},
  {id:'core',k:'abs',n:'Core de corredor',tag:'Tronco firme no fim da prova',img:'obliquo',v:2,x:['copenhagen','deadbug','kick','prancha','ponte']},
- {id:'canela',k:'base',n:'Canela e pé forte',tag:'Os 6 do vídeo anti canelite',img:'canela',v:2,x:['tibpost','walldrill','tibant','soleo','fibulares','tibial']},
+ {id:'canela',k:'base',n:'Canela e pé forte',tag:'Os 6 exercícios contra canelite',img:'canela',v:2,x:['tibpost','walldrill','tibant','soleo','fibulares','tibial']},
  {id:'superiores',k:'academia',n:'Superiores',tag:'Peito, costas e braços',img:'superiores',serie:1,x:[s('supino',4,10),s('remada',4,10),s('desenvolvimento',3,10),s('puxada',3,10),s('elevacao',3,12),s('rosca',3,12),s('triceps',3,12)]},
  {id:'pernas',k:'academia',n:'Pernas',tag:'Coxa, posterior e glúteo',img:'pernas',serie:1,x:[s('agachamento',4,10),s('terra',4,10),s('bulgaro',3,10),s('lateral',3,8),s('ponte',3,15),s('plantar',3,20)]},
  {id:'completo',k:'academia',n:'Corpo todo com peso',tag:'Quando a semana aperta',img:'ginasio',serie:1,x:[s('agachamento',3,10),s('supino',3,10),s('remada',3,10),s('terra',3,10),s('desenvolvimento',2,10),s('flexao',2,12)]},

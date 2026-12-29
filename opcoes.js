@@ -1,0 +1,9 @@
+/* tela de teste: abre com ?opcoes. Troca o fundo e o vidro por cima do app de verdade. Sai do projeto quando o Rubens escolher */
+const F=[['0','Atual'],['1','Foto'],['2','Corpo'],['3','Pista'],['4','Blocos'],['5','Piso']],V=[['a','Fosco'],['b','Cristal'],['c','Fumê']],H=document.documentElement,ler=(k,d)=>{try{return localStorage['pique.t'+k]||d}catch{return d}},gr=(k,v)=>{try{localStorage['pique.t'+k]=v}catch{}}
+const l=document.createElement('link');l.rel='stylesheet';l.href='opcoes.css';document.head.append(l)
+const bg=document.getElementById('bg'),R=[0,1,2,3,4,5,6].map(i=>`<rect x="${-250+i*34}" y="${-150+i*34}" width="${620-i*68}" height="${1080-i*68}" rx="${310-i*34}" ${i===2?'class="b"':''}/>`).join('')
+bg.innerHTML=`<svg viewBox="0 0 393 852" preserveAspectRatio="xMidYMid slice"><g transform="rotate(14 60 390)">${R}<rect class="l" x="-182" y="-82" width="484" height="944" rx="242" pathLength="1000"/></g></svg>`
+const P=document.createElement('div');P.id='op';document.body.append(P);let f=ler('f','1'),v=ler('v','a'),ab=true
+const pinta=()=>{H.dataset.fundo=f;H.dataset.vidro=v;P.className=ab?'ab':'';P.innerHTML=ab?`<div class="r"><b>Fundo</b><button data-x="1" aria-label="Esconder as opções">Esconder</button></div><div class="g">${F.map(a=>`<button data-f="${a[0]}" aria-pressed="${a[0]===f}"><i>${a[0]==='0'?'':a[0]}</i>${a[1]}</button>`).join('')}</div><b>Vidro</b><div class="g t">${V.map(a=>`<button data-v2="${a[0]}" aria-pressed="${a[0]===v}">${a[1]}</button>`).join('')}</div>`:`<button data-x="1">Fundo ${f==='0'?'':f+' '}${F.find(a=>a[0]===f)[1]}, vidro ${V.find(a=>a[0]===v)[1].toLowerCase()}</button>`}
+P.addEventListener('click',e=>{e.stopPropagation();const b=e.target.closest('button');if(!b)return;if(b.dataset.f){f=b.dataset.f;gr('f',f)}else if(b.dataset.v2){v=b.dataset.v2;gr('v',v)}else ab=!ab;pinta()})
+pinta()

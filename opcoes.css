@@ -1,0 +1,29 @@
+/* fundos em teste */
+html{background:var(--bg)}body{background:none}
+#bg{display:block;position:fixed;inset:0;z-index:-1;overflow:hidden;background:var(--bg)}#bg svg{display:none}
+/* 1 foto: uma imagem por seção, some pra cima e pra baixo, anda mais devagar que a tela */
+[data-fundo="1"] #bg::before{content:"";position:absolute;left:0;right:0;top:0;height:74svh;background:var(--ft,url(fig/ginasio.jpg)) 50% 40%/cover;filter:brightness(1.75) contrast(1.05);-webkit-mask:linear-gradient(transparent,#000 14%,#000 56%,transparent);mask:linear-gradient(transparent,#000 16%,#000 52%,transparent);transform:translateY(max(-24svh,calc(var(--ro,0)*-.18px))) scale(1.04)}
+[data-fundo="1"] #bg[data-b=corrida]{--ft:url(fig/corrida.jpg)}[data-fundo="1"] #bg[data-b=treinos]{--ft:url(fig/cabo.jpg)}[data-fundo="1"] #bg[data-b=exercicios]{--ft:url(fig/completo.jpg)}[data-fundo="1"] #bg[data-b=evolucao]{--ft:url(fig/rapido.jpg)}
+html[data-fundo="1"][data-t=light] #bg::before{opacity:.3;filter:grayscale(.2) brightness(1.5)}
+/* 2 corpo: o boneco do 3D em luz de contorno */
+[data-fundo="2"] #bg::before{content:"";position:absolute;right:-64%;top:-3svh;width:min(118vw,720px);aspect-ratio:10/13;background:url(fig/fundo-costas.webp) 50% 0/contain no-repeat;transform:translateY(max(-20svh,calc(var(--ro,0)*-.1px)));-webkit-mask:linear-gradient(#000 60%,transparent 88%);mask:linear-gradient(#000 60%,transparent 88%)}
+[data-fundo="2"] #bg:is([data-b=corrida],[data-b=exercicios],[data-b=evolucao])::before{background-image:url(fig/fundo-frente.webp)}
+html[data-fundo="2"][data-t=light] #bg::before{opacity:.3}@media(min-width:900px){[data-fundo="2"] #bg::before{right:-8%;top:-4svh;width:min(60vw,900px)}}
+/* 3 pista: raias de atletismo; a luz corre pela raia conforme a rolagem */
+[data-fundo="3"] #bg svg{display:block;position:absolute;inset:0;width:100%;height:100%;fill:none;stroke:rgb(var(--w)/.085);stroke-width:1.2}[data-fundo="3"] #bg .l{stroke:var(--neon);stroke-width:2.4;stroke-linecap:round;stroke-dasharray:150 850;stroke-dashoffset:calc(-330 - var(--ro,0)*.35);filter:drop-shadow(0 0 5px var(--neon))}
+html[data-fundo="3"][data-t=light] #bg svg{stroke:rgb(40 32 100/.13)}
+/* 4 blocos: as seções alternam dois tons lisos */
+[data-fundo="4"] .sec{position:relative}[data-fundo="4"] #app>.sec:nth-of-type(odd)::before{content:"";position:absolute;z-index:-1;inset:-18px -18px -18px;border-radius:30px;background:#2f2b47}[data-fundo="4"] #app>.sec{margin-top:52px}html[data-fundo="4"]{--bg:#181722;--carta:#262436}
+html[data-fundo="4"][data-t=light]{--bg:#ececf2;--carta:#fff}html[data-fundo="4"][data-t=light] #app>.sec:nth-of-type(odd)::before{background:#d9d4f6}@media(min-width:900px){[data-fundo="4"] #app>.sec:nth-of-type(odd)::before{inset:-26px -28px}[data-fundo="4"] #app>.sec{margin-top:70px}}
+/* 5 piso: borracha de academia, com as pintas; rola junto com a tela */
+[data-fundo="5"] body{background:url(fig/piso-escuro.webp) 0 0/384px}html[data-fundo="5"][data-t=light] body{background-image:url(fig/piso-claro.webp)}
+/* vidros em teste */
+html[data-vidro=b][data-t=dark]{--gl:linear-gradient(180deg,rgb(255 255 255/.13),rgb(255 255 255/.04));--mv:linear-gradient(rgb(255 255 255/.12),rgb(24 23 34/.42) 60%,rgb(24 23 34/.74));--glb:rgb(255 255 255/.34);--mb:rgb(255 255 255/.34);--glh:rgb(255 255 255/.6);--glf:blur(7px) saturate(1.9) brightness(1.08)}
+html[data-vidro=b][data-t=light]{--gl:linear-gradient(180deg,rgb(255 255 255/.4),rgb(255 255 255/.2));--mv:linear-gradient(rgb(255 255 255/.34),rgb(255 255 255/.6) 60%,rgb(255 255 255/.84));--glb:rgb(255 255 255/.95);--mb:rgb(40 32 90/.24);--glf:blur(7px) saturate(1.9)}
+html[data-vidro=c][data-t=dark]{--gl:rgb(12 11 18/.62);--mv:linear-gradient(rgb(12 11 18/.6),rgb(12 11 18/.88));--glb:rgb(255 255 255/.12);--mb:rgb(255 255 255/.14);--glh:rgb(255 255 255/.1);--glf:blur(22px) saturate(1.5)}
+html[data-vidro=c][data-t=light]{--gl:rgb(214 211 228/.66);--mv:linear-gradient(rgb(214 211 228/.62),rgb(222 220 234/.92));--glb:rgb(28 24 66/.16);--mb:rgb(28 24 66/.2);--glf:blur(22px) saturate(1.5)}
+/* painel de escolha */
+#op{position:fixed;z-index:35;right:10px;bottom:calc(var(--sb,0px)*.6 + 104px);font-size:13px;color:#f4f3fb}#op.ab{left:10px;max-width:440px;margin-left:auto;padding:12px;border-radius:22px;background:#0f0e16;border:1px solid rgb(255 255 255/.22);box-shadow:0 14px 34px rgb(0 0 0/.5)}
+#op .r{display:flex;justify-content:space-between;align-items:center;margin:-8px 0 -2px}#op .r button{color:#b9adff}#op .g{display:grid;grid-template-columns:repeat(6,1fr);gap:4px}#op .t{grid-template-columns:repeat(3,1fr);margin-top:6px}#op .g button{min-height:44px;border-radius:10px;font-size:12px;display:grid;place-content:center;justify-items:center;line-height:1.2;background:rgb(255 255 255/.08)}#op i{font-style:normal;font-weight:750;font-size:14px}#op .g:not(.t)+b{display:block;margin-top:10px}#op .g [aria-pressed=true]{background:#6a4dff;color:#fff}
+#op:not(.ab) button{padding:0 16px;border-radius:22px;background:#0f0e16;border:1px solid rgb(255 255 255/.22)}html:is([data-tela=s],[data-tela=montar]) #op{bottom:calc(var(--sb,0px)*.6 + 168px)}html[data-tela=play] #op,#player:not([hidden])~#op{display:none}#op~*{}html #topo{display:none}@media(min-width:900px){#op,html:is([data-tela=s],[data-tela=montar]) #op{bottom:24px;right:24px}#op.ab{left:auto;width:430px}}
+@media(min-width:900px){[data-fundo="1"] #bg::before{background-position:50% 12%}[data-fundo="3"] #bg svg{left:auto;right:0;width:min(62vw,900px)}}
