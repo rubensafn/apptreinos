@@ -39,9 +39,11 @@ export class Stage{
     this.cab=cab;const ro=this.pr.rope=new T.Group();this.g.add(ro);const line=(r,m)=>{const c=new T.Mesh(new T.CylinderGeometry(r,r,1,12),m);c.castShadow=true;ro.add(c);return c}
     this.rope=[line(.005,steel),line(.013,pad),line(.013,pad)];this.knob=[0,1].map(()=>{const k=new T.Mesh(new T.SphereGeometry(.026,16,12),black);ro.add(k);return k})}
   between(m,a,b){const d=b.clone().sub(a);m.position.copy(a).addScaledVector(d,.5);m.scale.set(1,d.length(),1);m.quaternion.setFromUnitVectors(new T.Vector3(0,1,0),d.normalize())}
-  load(ex,snap){this.ex=ex;for(const n in this.pr)this.pr[n].visible=ex.props.includes(n)||(n==='rope'&&ex.props.includes('cable'));const cb=ex.cable||{p:[0,2.08,.7],yaw:0};{const y=cb.yaw*R,c=this.cab;c.rotation.y=y;c.position.set(cb.p[0]-Math.sin(y)*.7,0,cb.p[2]-Math.cos(y)*.7);c.scale.y=1};this.b.heat(ex.hot);this.g.scale.x=1
+  load(ex,snap){this.ex=ex;for(const n in this.pr)this.pr[n].visible=ex.props.includes(n)||(n==='rope'&&ex.props.includes('cable'));const cb=ex.cable||{p:[0,2.08,.7],yaw:0};{const y=cb.yaw*R,c=this.cab;c.rotation.y=y;c.position.set(cb.p[0]-Math.sin(y)*.7,0,cb.p[2]-Math.cos(y)*.7);c.scale.y=1};this.b.heat(ex.hot);this.g.scale.x=1;this.alcance(ex)
     this.a.yawT=ex.cam[0];this.a.pitT=ex.cam[1];this.a.zoom=1;this.t=0
     if(snap){this.a.yaw=this.a.yawT;this.a.pit=this.a.pitT;this.look.set(...ex.look);this.size=ex.size;this.b.tick(1)}}
+  // quanto o corpo se afasta do centro durante o movimento inteiro: serve pra caber na largura em qualquer ângulo
+  alcance(ex){let m=.3;if(ex.poses||ex.cues)for(let i=0;i<10;i++){this.b.pose(poseAt(ex,i/10));for(const n in this.b.P){const p=this.b.P[n];if(Math.abs(p.y-ex.look[1])<ex.size*.62)m=Math.max(m,Math.hypot(p.x-ex.look[0],p.z-ex.look[2]))}}this.rh=m}
   view(y,p){let d=(y-this.a.yaw)%360;if(d>180)d-=360;if(d<-180)d+=360;this.a.yawT=this.a.yaw+d;this.a.pitT=p}
   resize(w,h){this.w=w;this.h=h;this.r.setSize(w,h,false);this.c.aspect=w/h;this.c.updateProjectionMatrix()}
   draw(dt=0){const ex=this.ex,a=this.a,k=dt?1-Math.exp(-dt*7):1
@@ -54,9 +56,10 @@ export class Stage{
     if(ex.props.includes('db'))['L','R'].forEach((s,i)=>{const m=this.b.B['hand'+s],ax=this.b.r[s].curl.clone().transformDirection(m),n=this.b.r[s].pn.clone().transformDirection(m);this.db[i].position.copy(P['fa'+s]).addScaledVector(n,.028);this.db[i].quaternion.setFromUnitVectors(new T.Vector3(0,1,0),ax)})
     if(ex.props.includes('band')){const f=n=>P['toe'+n].clone().lerp(P['an'+n],.12);if(ex.band==='feet')[1,-1].forEach((k,i)=>this.between(this.band[i],f('L').add(new T.Vector3(0,.022*k,.012*k)),f('R').add(new T.Vector3(0,.022*k,.012*k))));else{const b=P.toeL.clone();['L','R'].forEach((s,i)=>this.between(this.band[i],P['fa'+s].clone(),b.clone().add(new T.Vector3(i?-.045:.045,0,.02))))}}
     // distância para caber na largura e na altura
-    const fv=Math.tan(this.c.fov*R/2),d=this.size*(this.pad||1.22)/2/fv/Math.min(1,this.c.aspect*(this.fit||1.02))/a.zoom,y=a.yaw*R,p=a.pit*R
+    const I=this.ins,iw=I?Math.max(60,this.w-I.l-I.r):this.w,ih=I?Math.max(60,this.h-I.t-I.b):this.h;this.c.aspect=iw/ih
+    const fv=Math.tan(this.c.fov*R/2),d=(I?Math.max(this.size*1.1/2/fv,this.rh*1.14/fv/this.c.aspect):this.size*(this.pad||1.22)/2/fv/Math.min(1,this.c.aspect*(this.fit||1.02)))/a.zoom,y=a.yaw*R,p=a.pit*R
     this.c.position.set(this.look.x*this.g.scale.x+Math.sin(y)*Math.cos(p)*d,this.look.y+Math.sin(p)*d,this.look.z+Math.cos(y)*Math.cos(p)*d)
-    this.c.up.set(0,1,0);this.c.lookAt(this.look.x*this.g.scale.x,this.look.y,this.look.z);if(this.low)this.c.setViewOffset(this.w,this.h,0,this.h*this.low,this.w,this.h);else this.c.clearViewOffset()
+    this.c.up.set(0,1,0);this.c.lookAt(this.look.x*this.g.scale.x,this.look.y,this.look.z);if(I)this.c.setViewOffset(iw,ih,-I.l,-I.t,this.w,this.h);else if(this.low)this.c.setViewOffset(this.w,this.h,0,this.h*this.low,this.w,this.h);else this.c.clearViewOffset()
     // some com a parede quando a câmera passa por trás dela
     if(ex.props.includes('wall'))this.wm.opacity=this.c.position.z<.5?1:.22
     if(ex.props.includes('backwall'))this.pr.backwall.visible=this.c.position.z>-.2

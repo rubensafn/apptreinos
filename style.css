@@ -211,7 +211,7 @@ h1{font-weight:800;letter-spacing:-.02em}h2{font-weight:750}.hc h2{letter-spacin
 .cta{color:#fff;text-shadow:0 1px 4px rgb(67 17 140/.5);background:linear-gradient(180deg,rgb(154 85 255/.96),rgb(106 31 224/.92));box-shadow:inset 0 1px 0 rgb(255 255 255/.62),inset 0 -9px 16px rgb(208 175 255/.24),0 10px 26px rgb(var(--ac)/.36);transition:box-shadow .25s}
 .cta::after{background:conic-gradient(from var(--a),rgb(219 195 255/.5) 62%,#fff 80%,rgb(219 195 255/.5))}
 .cta::before{width:70%;background:linear-gradient(104deg,transparent 0 12%,rgb(255 255 255/.3) 12% 20%,transparent 20% 30%,rgb(255 255 255/.34) 30% 45%,transparent 45% 56%,rgb(255 255 255/.4) 56% 82%,transparent 82%);transform:translateX(-160%)}
-.cta:hover::before,.cta:active::before{transform:translateX(-160%);transition:none}.cta.go::before{transform:translateX(190%);transition:transform .42s cubic-bezier(.5,0,.2,1)}
+.cta:hover::before,.cta:active::before{transform:translateX(-160%);transition:none}.cta.partiu::before{transform:translateX(190%);transition:transform .42s cubic-bezier(.5,0,.2,1)}
 .soft{background:rgb(var(--w)/.09);box-shadow:inset 0 1px 0 rgb(var(--w)/.1)}
 .seg button{background:rgb(var(--w)/.08)}.seg [aria-pressed=true],.two2 [aria-current],.cams [aria-pressed=true]{background:rgb(var(--ac)/.26);color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--or),0 0 16px rgb(var(--ac)/.3)}
 .seg button,.two2 a,.cams button,.days button{transition:background-color .2s,box-shadow .2s,color .2s}
@@ -482,3 +482,31 @@ html[data-tela=hoje] #app>.sec:nth-of-type(3){display:flex;flex-direction:column
 html[data-t=light] #bg{--fo:.09!important}html[data-t=light] #bg .ft{filter:brightness(1.6)}html[data-t=dark] #bg{--fo:.62}@media(max-width:899px){html[data-t=dark] #bg{--fo:.46}}
 html[data-t=light] .nas{color:#fff!important}#top .ib.glass,#top .ava{width:44px;height:44px;min-width:44px}
 @media(min-width:900px){.calg{align-items:stretch}#calp{display:flex;flex-direction:column}}
+
+/* ================= TELA DO EXERCÍCIO (29/12) =================
+   cabe inteira sem rolar: barra do tempo à esquerda, corpo livre no meio, ângulos em ícone à direita, botões embaixo.
+   Como fazer e ajustes ficam logo depois, rolando. Nada passa por cima do corpo */
+#player:not([hidden]){animation:sobe .42s cubic-bezier(.22,1,.36,1)}@keyframes sobe{from{transform:translateY(100%)}}
+#stage{height:calc(100% - var(--dk,230px));min-height:320px}
+.tri{--rl:62px;position:absolute;z-index:3;top:calc(var(--st) + 72px);bottom:10px;margin:auto 0;height:auto;max-height:410px;border-radius:30px;background:var(--gl);border:1px solid var(--glb);backdrop-filter:var(--glf);-webkit-backdrop-filter:var(--glf);box-shadow:inset 0 1px 0 var(--glh)}
+#stage .cams.tri{left:auto;right:10px;transform:none;width:54px;padding:4px;display:flex;flex-direction:column;gap:2px;border:1px solid var(--glb);box-shadow:inset 0 1px 0 var(--glh);border-radius:27px}
+.tri.cams button{flex:1;min-height:44px;padding:0;border-radius:22px;display:grid;place-items:center;color:var(--soft)}.tri.cams svg.i{width:28px;height:28px;stroke-width:1.8}.tri.cams [aria-pressed=true]{color:var(--ink)}
+#tempo{left:10px;width:var(--rl);padding:14px 0 12px;display:flex;flex-direction:column;align-items:center;gap:12px;pointer-events:none}#tempo[hidden]{display:none}
+#tempo b{font-family:var(--f);font-weight:800;font-size:33px;line-height:1;letter-spacing:-.04em;font-variant-numeric:tabular-nums;color:var(--ink)}#tempo b.lg{font-size:25px;line-height:37px}
+#tempo .lb{flex:1;width:28px;min-height:0;display:flex;flex-direction:column-reverse;gap:6px;padding:4px 0}#tempo .lb i{height:auto;min-height:0;width:100%;border-radius:3px;transform:skewY(-14deg);background:rgb(var(--w)/.13);overflow:hidden;box-shadow:none}
+#tempo u{display:block;width:100%;height:100%;background:linear-gradient(#a566ff,#7a30ee);transform:scaleY(0);transform-origin:bottom}
+#tempo.fim b{color:var(--tint)}#tempo.fim{border-color:var(--neon)}
+#panel{margin:0;border-radius:0;padding:0 var(--pg,18px) calc(var(--sb) + 40px)}#dock{padding:10px 0 calc(var(--sb)*.6);display:flex;flex-direction:column}
+#cue{font-size:21px;min-height:26px;line-height:1.2}#run{margin:0}#run:not(:empty)+#movA{display:none}.rt{text-align:center;font-size:14.5px;line-height:1.35;color:var(--mut);margin:3px 0 12px;min-height:20px}
+.b3{display:grid;grid-template-columns:64px 1fr;gap:12px;align-items:center}.b3.tres{grid-template-columns:64px 76px 1fr}.b3 .pp{width:64px;height:64px}.b3 .soft{min-height:56px;padding:0;white-space:nowrap}.b3 .cta{min-height:60px;padding:0 12px;font-size:16.5px;white-space:nowrap}
+.seg.cinco{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:0 0 12px}.seg.cinco button{padding:0;min-height:44px;font-size:15px}
+#ver{display:flex;align-items:center;justify-content:center;gap:6px;width:100%;min-height:44px;margin-top:4px;font-size:14px;font-weight:600;color:var(--mut)}#ver svg.i{width:17px;height:17px;stroke-width:2.4;transition:transform .3s var(--mola)}#ver.cima svg.i{transform:rotate(180deg)}
+#info>*:first-child{margin-top:14px}#aj{margin-top:28px}#aj .bp{margin-top:18px;min-height:44px}#run .card{margin-top:10px}
+@media(max-width:374px){.b3.tres{grid-template-columns:60px 62px 1fr;gap:8px}.b3 .cta{font-size:15px;padding:0 6px}.b3 .pp{width:60px;height:60px}}
+@media(max-width:899px){.guia:has(.b3,.cinco) #dock{min-height:calc(230px + var(--sb)*.6)}.guia:has(.b3) #cue,.guia:has(.b3) #ver{margin-top:auto}}
+@media(min-width:900px){#stage{height:100%}#panel{padding:34px 34px}#dock{padding:0}#ver{display:none}#cue{font-size:26px}.rt{font-size:16px;margin-bottom:18px}#info>*:first-child{margin-top:28px}
+ .tri{--rl:92px;top:110px;bottom:32px;max-height:460px;border-radius:46px}#tempo{left:32px;padding:24px 0 20px;gap:18px}#tempo b{font-size:58px}#tempo b.lg{font-size:40px;line-height:58px}#tempo .lb{width:44px;gap:8px}#stage .cams.tri{right:32px;width:68px;padding:6px;border-radius:34px}.tri.cams button{border-radius:28px}.tri.cams svg.i{width:30px;height:30px}}
+@media(min-width:1700px){#panel{padding:44px 44px}}
+.ctl:has(#side[hidden]){grid-template-columns:auto 1fr}#side[hidden]{display:none}
+@media(max-width:899px){#stage{min-height:284px}#run .card{padding-top:14px;padding-bottom:14px}#run .sets{gap:6px;margin:10px 0}#run .sets li{padding-top:3px;padding-bottom:3px}}
+@media(max-width:899px) and (max-height:719px){.guia:has(.sets) #cue{display:none}}

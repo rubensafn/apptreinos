@@ -29,11 +29,13 @@
 <section id="player" hidden>
   <div id="stage"><div class="slot" id="slotPlay"></div>
     <div class="ptop"><button class="volta" id="back" aria-label="Voltar"></button><div class="ttl"><h1 id="pName"></h1><p id="pMeta"></p></div><button class="ib glass" id="fav" aria-label="Salvar exercício"></button></div>
-    <div id="count" hidden></div><div class="cams glass" id="cams" role="group" aria-label="Ângulo da câmera"></div></div>
-  <div id="panel"><div id="run"></div><p id="cue"></p>
-    <input type="range" id="scrub" min="0" max="999" value="0" aria-label="Posição do movimento">
-    <div class="ctl"><button class="soft" id="side">Trocar lado</button><button class="pp" id="pp"></button><button class="soft" id="slow">Lento</button></div>
-    <div id="info"></div></div>
+    <div id="tempo" class="tri" role="timer" hidden></div><div class="cams tri" id="cams" role="group" aria-label="Ângulo da câmera"></div></div>
+  <div id="panel"><div id="dock"><p id="cue"></p><div id="run"></div>
+    <div id="movA"><div id="mov"><input type="range" id="scrub" min="0" max="999" value="0" aria-label="Posição do movimento">
+    <div class="ctl"><button class="soft" id="side">Trocar lado</button><button class="pp" id="pp"></button><button class="soft" id="slow">Lento</button></div></div></div>
+    <button id="ver"><span></span></button></div>
+    <div id="info"></div>
+    <div id="aj" hidden><h2>Demonstração em 3D</h2><div id="movB"></div><div id="bpw"></div></div></div>
 </section>
 <div id="view"><canvas id="cv" aria-label="Demonstração em 3D. Arraste para girar."></canvas><svg id="ov" aria-hidden="true"></svg><p id="load">Carregando o 3D</p></div>
 <div id="done" role="dialog" aria-label="Treino feito" hidden></div>
