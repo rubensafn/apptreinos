@@ -1,3 +1,4 @@
+import {luz,novaTela} from './pista.js'
 import {moves,cats,stand} from './moves.js'
 import {Stage} from './stage.js'
 import * as D from './data.js'
@@ -184,7 +185,7 @@ function go(){const h=location.hash.slice(1)||'hoje',id=h.startsWith('ex-')?h.sl
   const back=mode==='play'&&h===base&&A.innerHTML,fam=x=>x.replace(/^s-[rf]-/,'s-');if(h!==base||!A.innerHTML){if(TABS.some(t=>t[0]===h))trail=[];else if(trail.at(-1)===h)trail.pop();else if(A.innerHTML&&fam(h)!==fam(base))trail.push(base)}base=h;draw(h);if(!back&&!calm){A.classList.remove('in');void A.offsetWidth;A.classList.add('in')}if(!back)scrollTo(0,0);else scrollTo(0,go.y||0)}
 function draw(h){const[t,...r]=h.split('-'),k=t==='s'?'s':V[t]?t:'hoje',tab=['s','montar','plano','areas'].includes(k)?'treinos':k==='calendario'?'hoje':k;mode=k;document.documentElement.dataset.tela=k;document.body.append($('view'));$('view').hidden=true
   A.innerHTML=V[k](r.join('-'));navTo(tab);$('up').hidden=TABS.some(x=>x[0]===k)
-  if($('bg').dataset.b!==tab||!draw.ok){draw.ok=1;$('bg').dataset.b=tab}setas();if($('slotBody')){$('slotBody').append($('view'));$('view').hidden=false;body(k==='s'?D.hotOf(sess(r.join('-'))||sessions[0]):null)}
+  if($('bg').dataset.b!==tab||!draw.ok){draw.ok=1;const g=$('bg');g.dataset.b=tab;g.style.setProperty('--ro',0);g.classList.remove('tr');void g.offsetWidth;g.classList.add('tr')}setas();novaTela();if($('slotBody')){$('slotBody').append($('view'));$('view').hidden=false;body(k==='s'?D.hotOf(sess(r.join('-'))||sessions[0]):null)}
   if(k==='corrida'){const b=document.querySelector('#wks [aria-pressed=true]');if(b)$('wks').scrollLeft=b.offsetLeft-$('wks').clientWidth/2+33}}
 const redraw=()=>{const y=scrollY,ab=[...A.querySelectorAll('details.fa')].map(x=>x.open);A.classList.remove('in');draw(base);A.querySelectorAll('details.fa').forEach((x,i)=>x.open=!!ab[i]);scrollTo(0,y)}
 /* fileiras que passam da tela: arrastar com o mouse e setas no computador */
@@ -195,7 +196,7 @@ addEventListener('pointerdown',e=>{const s=e.pointerType==='mouse'&&e.button===0
 addEventListener('pointermove',e=>{if(!arr)return;const d=e.clientX-arr.x;if(!arr.m&&Math.abs(d)<6)return;if(!arr.m){arr.m=1;arr.s.classList.add('arr')}const dt=Math.max(1,e.timeStamp-arr.t);arr.v=arr.v*.6+(e.clientX-arr.px)/dt*.4;arr.px=e.clientX;arr.t=e.timeStamp;arr.s.scrollLeft=arr.l-d})
 const solta=e=>{if(!arr)return;const{s,v,m,t}=arr;arr=null;if(!m)return;const nao=x=>{x.preventDefault();x.stopPropagation()};addEventListener('click',nao,{capture:true,once:true});setTimeout(()=>removeEventListener('click',nao,true),60);let k=e.timeStamp-t>80||calm?0:v*16;const f=()=>{if(Math.abs(k)>.4&&!arr){s.scrollLeft-=k;k*=.94;requestAnimationFrame(f)}else s.classList.remove('arr')};f()}
 addEventListener('pointerup',solta);addEventListener('pointercancel',solta);addEventListener('dragstart',e=>{if(e.target.closest?.(SC))e.preventDefault()})
-$('topo').innerHTML=ic('topo');$('topo').onclick=()=>scrollTo({top:0,behavior:calm?'auto':'smooth'});addEventListener('scroll',()=>{$('topo').classList.toggle('on',scrollY>600);$('top').classList.toggle('rol',scrollY>24);document.documentElement.style.setProperty('--ro',scrollY)},{passive:true})
+$('topo').innerHTML=ic('topo');$('topo').onclick=()=>scrollTo({top:0,behavior:calm?'auto':'smooth'});addEventListener('scroll',()=>{$('topo').classList.toggle('on',scrollY>600);$('top').classList.toggle('rol',scrollY>24);$('bg').style.setProperty('--ro',scrollY);luz()},{passive:true})
 if(location.search.includes('opcoes'))import('./opcoes.js')
 function body(H){body.h=H;if(!S)return;let h=H;if(!h){const o=heat(),m=Math.max(1,...Object.values(o));h={};for(const k in o)h[k]=Math.pow(o[k]/m,1.35)}stand.hot=h;mir=false;S.load(cur=stand,1);const W=k=>['ham','glu','calf','low','lat','tri','trap'].reduce((a,n)=>a+Math.max(h[n]||0,h[n+'L']||0,h[n+'R']||0),0),F=['abs','absu','absd','obl','flex','quad','add','delt','chest','bic','tib'].reduce((a,n)=>a+Math.max(h[n]||0,h[n+'L']||0,h[n+'R']||0),0),sid=H&&location.hash.slice(3),sx=H&&sess(sid),bk=!!H&&(D.BACK.includes(sx?.area||sid)||(!sx?.area&&!sx?.zone&&W()>F));S.b.uni.uHot.value.set('#ff2f3d');S.a.yaw=S.a.yawT=bk?168:12;document.querySelectorAll('#bcam button').forEach((b,i)=>b.setAttribute('aria-pressed',i===(bk?1:0)));fit()}
 addEventListener('hashchange',go)
