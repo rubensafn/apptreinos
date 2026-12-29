@@ -304,7 +304,7 @@ html[data-t=light]{--neon:#6a4dff;--fio2:rgb(106 77 255/.62);--luz:0 2px 14px rg
 /* topo: vidro roxo que acompanha a rolagem. O vidro fica no ::before, porque o menu fixo do celular mora aqui dentro */
 #top{position:sticky;top:calc(var(--st) + 8px);z-index:30;width:calc(100% - 20px);max-width:1400px;margin:calc(var(--st) + 8px) auto 0;padding:0 10px 0 16px;height:60px}
 #top::before{content:"";position:absolute;inset:0;border-radius:30px;background:var(--vr);border:1.5px solid var(--vrb);backdrop-filter:blur(18px) saturate(1.8);-webkit-backdrop-filter:blur(18px) saturate(1.8);box-shadow:inset 0 1px 0 rgb(255 255 255/.22),var(--luz);transition:box-shadow .3s}#top.rol::before{box-shadow:inset 0 1px 0 rgb(255 255 255/.22),0 10px 26px rgb(10 6 30/.34),var(--luz2)}
-.esq,.dir{position:relative;display:flex;align-items:center}.esq{gap:12px}.dir{gap:8px}.logo{min-height:44px}.logo svg{height:20.5px;display:block;overflow:visible}html[data-t=dark] .logo{--or:#b9adff}html[data-t=light] .logo{--or:#5a3df0}
+.esq,.dir{position:relative;display:flex;align-items:center}.esq{gap:12px}.dir{gap:8px}.logo{min-height:44px}.logo svg{height:20.5px;display:block;overflow:visible}html[data-t=dark] .logo{--or:#8436ff}html[data-t=light] .logo{--or:#4c00bc}
 #top .ib,#top .ava{width:40px;height:40px;min-height:0;background:rgb(255 255 255/.1);backdrop-filter:none;-webkit-backdrop-filter:none;border-color:var(--vrb);box-shadow:none}html[data-t=light] #top .ib,html[data-t=light] #top .ava{background:rgb(255 255 255/.5)}
 /* voltar: menor que a marca, neon, com área de toque de 44px */
 .volta{position:relative;flex:none;width:30px;height:30px;min-height:0;border-radius:50%;display:grid;place-items:center;color:#fff;background:linear-gradient(180deg,#9a88ff,#6a4dff);box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 0 14px rgb(122 92 255/.85);animation:pop .4s var(--out) backwards;pointer-events:auto}.volta::after{content:"";position:absolute;inset:-8px}.volta svg.i{width:16px;height:16px;stroke-width:2.8;translate:-1px 0}
@@ -410,3 +410,25 @@ html{background:var(--bg)}body{background:none}
 #bg .nn{stroke:var(--neon);stroke-width:2.4}#bg .nn .h{stroke-width:10}#bg .nn line{opacity:0}
 @media(min-width:900px){#bg .cel{display:none}#bg .pc{display:block}#bg .ra{stroke-width:1}#bg .ft{background-position:50% 14%}}
 @media(min-width:900px) and (max-width:1699px){.hero .hc{flex-basis:250px}.hero .hc:first-child{flex-basis:330px}.todo{grid-template-columns:1fr 1fr}}#panel .wide{max-width:none}@media(min-width:2600px){#menu span{font-size:16px}#menu a{padding:0 22px}}
+
+/* ================= CLARO LIMPO E RESPOSTA AO MOUSE E AO CLIQUE (28/12) =================
+   no claro, luz neon vira sujeira: fica só o contorno colorido e uma sombra quase invisível */
+html[data-t=light]{--luz:0 1px 3px rgb(40 20 110/.05);--luz2:0 4px 14px rgb(76 0 188/.09)}
+html[data-t=light] .hd h2::before{box-shadow:none}html[data-t=light] :is(.seg,.two2,.cams,.lv,.days) :is([aria-pressed=true],[aria-current]),html[data-t=light] .db[aria-pressed=true],html[data-t=light] .sol i{box-shadow:inset 0 0 0 1.5px var(--neon)}
+html[data-t=light] .volta,html[data-t=light] .seta{box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 3px 9px rgb(76 0 188/.22)}html[data-t=light] #topo{box-shadow:inset 0 1px 0 var(--glh),0 4px 14px rgb(40 20 110/.12)}
+.anel{position:fixed;z-index:70;pointer-events:none;border:2px solid var(--neon);animation:anel .5s var(--out) forwards}html[data-t=dark] .anel{box-shadow:0 0 14px rgb(122 92 255/.7)}@keyframes anel{from{opacity:.95}to{opacity:0;transform:scale(var(--sx),var(--sy))}}
+@media(min-width:900px){#menu{overflow:visible}
+#menu a{position:relative;isolation:isolate;background:none!important;box-shadow:none!important;transition:color .2s,transform .2s var(--out)}
+#menu a::before{content:"";position:absolute;z-index:-1;inset:0;border-radius:22px;background:rgb(var(--w)/.1);opacity:0;transform:scale(.8,.7);transition:opacity .2s,transform .38s var(--mola)}
+#menu [aria-current]::before{opacity:1;transform:none;background:rgb(var(--ac)/.34);box-shadow:inset 0 0 0 1.5px var(--n2),0 0 16px rgb(var(--ac)/.5)}html[data-t=light] #menu [aria-current]::before{background:rgb(var(--ac)/.14);box-shadow:inset 0 0 0 1.5px var(--neon)}
+#menu a:active{transform:scale(.94)}}
+@media(hover:hover) and (pointer:fine){#menu a:hover{color:var(--ink)}#menu a:hover::before{opacity:1;transform:none}
+.soft,.seg button,.cams button,.days button,.ib,.ib2,.ava,.volta,.seta,#topo,.ck,.db,.dy summary svg.i,.pl>svg.i,.li svg.i,.dr .ab,.hd a{transition:transform .28s var(--mola),background-color .2s,color .2s,box-shadow .25s,border-color .2s,opacity .2s,visibility .2s}
+:is(.soft,.seg button,.cams button,.days button):hover{transform:translateY(-2px)}:is(.soft,.seg button,.cams button):not([aria-pressed=true]):hover{background:rgb(var(--ac)/.24)}
+:is(.ib,.ib2,.ava,.seta):hover{transform:scale(1.1)}#topo.on:hover{transform:translateY(-4px)}.volta:hover{transform:translateX(-3px) scale(1.08)}#tm:hover svg{transform:rotate(28deg)}#tm svg{transition:transform .4s var(--mola)}
+.ck:not([aria-pressed=true]):hover{transform:scale(1.1);border-color:var(--neon);background:rgb(var(--ac)/.2);box-shadow:inset 0 0 0 2px var(--neon),0 0 0 4px rgb(var(--ac)/.14)}.db:hover b{transform:translateY(-2px)}.db b{transition:transform .28s var(--mola)}
+:is(a.card,button.card,.li>button,.dy summary):hover>svg.i{transform:translateX(4px);color:var(--neon)}.dy[open] summary:hover>svg.i{transform:rotate(90deg)}.hd a:hover{color:var(--neon);transform:translateX(2px)}
+.td .th,.dr .th{transition:transform .3s var(--mola)}:is(.td,.dr summary):hover .th{transform:scale(1.06)}.mn{transition:transform .4s var(--mola)}:is(.hc,.cv):hover .mn{transform:scale(1.06) rotate(-1.5deg)}
+:is(.soft,.seg button,.cams button,.days button,.ib,.ib2,.ava,.volta,.seta,.db,.ck):active{transform:scale(.93)!important;transition-duration:.08s}}
+@media(prefers-reduced-motion:reduce){#menu a,#menu a::before,.soft,.seg button,.ck,.db b,.mn,.th{transition:none!important}}
+html[data-t=light] #bg{--fo:.13}html[data-t=light] #bg .ft{filter:brightness(2.1) saturate(1.2)}html[data-t=light] #top.rol::before{box-shadow:inset 0 1px 0 var(--glh),0 4px 16px rgb(40 20 110/.1)}
