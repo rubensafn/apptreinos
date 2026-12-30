@@ -33,11 +33,14 @@
   <div id="panel"><div id="dock"><p id="cue"></p><div id="run"></div>
     <div id="movA"><div id="mov"><input type="range" id="scrub" min="0" max="999" value="0" aria-label="Posição do movimento">
     <div class="ctl"><button class="soft" id="side">Trocar lado</button><button class="pp" id="pp"></button><button class="soft" id="slow">Lento</button></div></div></div>
-    <button id="ver"><span></span></button></div>
+    <div class="pes"><button id="ver"><span></span></button><button id="prx" hidden></button></div></div>
+    <div id="sers"></div>
     <div id="info"></div>
     <div id="aj" hidden><h2>Demonstração em 3D</h2><div id="movB"></div><div id="bpw"></div></div></div>
 </section>
 <div id="view"><canvas id="cv" aria-label="Demonstração em 3D. Arraste para girar."></canvas><svg id="ov" aria-hidden="true"></svg><p id="load">Carregando o 3D</p></div>
+<div id="lista" role="dialog" aria-modal="true" aria-labelledby="lqt" hidden></div>
+<div id="volta" role="dialog" aria-modal="true" aria-labelledby="vlt" hidden></div>
 <div id="done" role="dialog" aria-label="Treino feito" hidden></div>
 <button id="topo" aria-label="Voltar ao topo"></button>
 <div id="toast" role="status" hidden></div>

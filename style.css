@@ -509,7 +509,6 @@ html[data-t=light] .nas{color:#fff!important}#top .ib.glass,#top .ava{width:44px
 @media(min-width:1700px){#panel{padding:44px 44px}}
 .ctl:has(#side[hidden]){grid-template-columns:auto 1fr}#side[hidden]{display:none}
 @media(max-width:899px){#stage{min-height:284px}#run .card{padding-top:14px;padding-bottom:14px}#run .sets{gap:6px;margin:10px 0}#run .sets li{padding-top:3px;padding-bottom:3px}}
-@media(max-width:899px) and (max-height:719px){.guia:has(.sets) #cue{display:none}}
 
 /* check-up de 29/12: botões do treino logo abaixo da foto; flutuam só depois que saem da tela, sobre um véu */
 .acw{min-height:52px}.acw .acts{position:static;margin:0;max-width:none}.acw .acts.solta{position:fixed;z-index:6;left:var(--pg,18px);right:var(--pg,18px);bottom:calc(var(--sb)*.6 + 104px);max-width:620px;margin:0 auto;animation:chega .32s cubic-bezier(.2,1,.3,1)}
@@ -521,3 +520,45 @@ html[data-t=light] .nas{color:#fff!important}#top .ib.glass,#top .ava{width:44px
 @media(max-width:374px){.mth img:not(:last-child){display:none}}@media(min-width:900px){.mbar{bottom:26px}}
 .evz{max-width:620px}.evz h3{font-size:22px;margin:4px 0}.evz .sm{opacity:.9}.lkb{color:var(--or2);font-weight:650;min-height:44px;font-size:inherit}
 @media(max-width:899px){html[data-tela=montar] #topo{bottom:calc(var(--sb)*.6 + 190px)}}
+
+/* ================= TELA ÚNICA DO TREINO (30/12) =================
+   mesma disposição em tempo e em séries: título, linha de apoio, ajustes do momento (#ap) e três botões fixos.
+   #ap guarda a altura mesmo vazio, pra os botões nunca mudarem de lugar entre uma fase e outra */
+#run .rt{margin:3px 0 8px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#cue{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#ap{height:46px;margin-bottom:12px;display:flex;justify-content:center;gap:10px}#ap>*{min-height:46px;margin:0}#ap .soft{padding:0 20px;font-size:14.5px;font-weight:650;white-space:nowrap}#ap #mx{padding:0 16px}#ap .seg.cinco{width:100%;max-width:420px}#ap .seg.cinco button{min-height:46px}
+.dois2{width:100%;max-width:420px;display:grid;grid-template-columns:1fr 1fr;gap:10px}.dois2 .sp{grid-template-columns:44px 1fr 44px;height:46px;border-radius:23px;background:rgb(var(--w)/.08);font-family:var(--f);font-weight:750;font-size:17px}.dois2 .sp button{width:44px;height:46px;background:none;box-shadow:none;font-size:22px;color:var(--tint)}.dois2 .sp small{display:inline;margin-left:4px;font-size:12.5px;font-weight:600;color:var(--mut)}
+.trio{display:grid;grid-template-columns:1fr auto 1fr;align-items:end;justify-items:center;gap:8px;max-width:420px;margin:0 auto;width:100%}
+.lt{display:grid;justify-items:center;gap:6px;min-width:92px;padding:0;color:var(--ink);transition:opacity .2s}.lt small{font-size:13px;font-weight:650;line-height:1;color:var(--soft);white-space:nowrap}.lt:disabled{opacity:.3;pointer-events:none}
+.lt i{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:rgb(var(--w)/.09);box-shadow:inset 0 1px 0 rgb(var(--w)/.1);transition:box-shadow .25s,background-color .25s}.lt i svg.i{width:24px;height:24px;stroke-width:2.2}
+.lt.mei i{width:74px;height:74px;color:#fff;background:linear-gradient(180deg,rgb(154 85 255/.98),rgb(106 31 224/.95));box-shadow:inset 0 1px 0 rgb(255 255 255/.62),inset 0 -9px 16px rgb(208 175 255/.24),0 0 20px rgb(var(--ac)/.42)}.lt.mei i svg{width:28px;height:28px;fill:currentColor}.lt.mei i svg.i{fill:none;stroke-width:3;width:32px;height:32px}
+html[data-t=light] .lt.mei i{box-shadow:inset 0 1px 0 rgb(255 255 255/.5),0 4px 12px rgb(76 0 188/.24)}
+@media(hover:hover){.lt:hover i{box-shadow:inset 0 0 0 1.5px var(--neon),var(--luz2)}}
+.pes{display:flex;justify-content:center;gap:6px;margin-top:6px}.pes>button{position:static;display:flex;align-items:center;justify-content:center;gap:7px;width:auto;flex:0 1 auto;min-height:44px;margin:0;padding:0 12px;font-size:14px;font-weight:650;color:var(--soft);white-space:nowrap}#prx[hidden]{display:none}#prx svg.i{width:18px;height:18px;stroke-width:2.2}#prx b{flex:none;min-width:22px;height:22px;padding:0 6px;border-radius:11px;display:grid;place-items:center;font-size:12.5px;line-height:1;background:rgb(var(--ac)/.26);color:var(--ink)}
+#sers .card{margin-top:14px}#sers .sets{margin:12px 0 0}#sers .sp button{min-height:44px}
+@media(max-width:899px){.guia #dock{min-height:0!important}.guia #cue,.guia #ver{margin-top:0!important}}
+@media(max-width:359px){.pes>button{padding:0 7px;font-size:13px}#ap .soft{padding:0 14px}.dois2{gap:6px}.dois2 .sp{grid-template-columns:36px 1fr 36px}.dois2 .sp button{width:36px}}
+@media(min-width:900px){#run .rt{margin-bottom:16px}#ap{margin-bottom:20px}.pes{margin-top:16px}.lt i{width:60px;height:60px}.lt.mei i{width:84px;height:84px}}
+
+/* lista de próximos */
+#lista{position:fixed;inset:0;z-index:60;display:grid;align-items:end;justify-items:center;background:rgb(10 8 20/.6);animation:fade .22s}#lista[hidden],#volta[hidden]{display:none}
+.folha{width:100%;max-width:600px;max-height:82%;overflow-y:auto;overscroll-behavior:contain;padding:0 16px calc(var(--sb) + 18px);border-radius:30px 30px 0 0;background:var(--bg);border:1px solid var(--glb);border-bottom:0;animation:sobe2 .36s cubic-bezier(.22,1,.36,1)}@keyframes sobe2{from{transform:translateY(60%)}}
+.lh{position:sticky;top:0;z-index:4;display:flex;justify-content:space-between;align-items:center;gap:12px;padding:18px 4px 12px;background:var(--bg)}.lh h2{font-size:20px;text-transform:uppercase;font-weight:850;line-height:1.12}.lh p{margin-top:4px}
+#lq{list-style:none;margin:0;padding:0;display:grid;gap:8px;position:relative}#lq li{margin:0;padding:0}#lq li::before{content:none}#lq .lvo{padding:10px 4px 0;font-size:14px;font-weight:700;color:var(--mut)}
+#lq .lr{display:grid;grid-template-columns:52px 1fr auto 44px;align-items:center;gap:10px;height:68px;padding:0 4px 0 8px;border-radius:22px;background:color-mix(in srgb,var(--ink) 7%,var(--bg));user-select:none;-webkit-user-select:none}
+.lr img{width:52px;height:52px;border-radius:15px;object-fit:cover;background:rgb(var(--w)/.06);transition:opacity .2s}.lr span{min-width:0}.lr b,.lr small{display:block;overflow:hidden;text-overflow:ellipsis}.lr b{font-size:15px;line-height:1.15;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}.lr small{margin-top:3px;font-size:13px;color:var(--mut);white-space:nowrap}.lr .soft{min-height:44px;padding:0 14px;font-size:14px;font-weight:650}
+.lr.pul img{opacity:.35}.lr.pul b{color:var(--mut);text-decoration:line-through}.lr.pul .soft{color:var(--tint)}
+.alca{width:44px;height:60px;display:grid;place-items:center;color:var(--mut);touch-action:none;cursor:grab;-webkit-touch-callout:none}.alca svg.i{width:22px;height:22px}i.alca{visibility:hidden}
+#lq.mov .lr{transition:transform .2s cubic-bezier(.2,.9,.3,1)}#lq .lr.peg{transition:none;z-index:3;position:relative;box-shadow:inset 0 0 0 1.5px var(--neon),0 14px 30px rgb(8 6 20/.35)}.peg .alca{color:var(--tint);cursor:grabbing}
+.lu{position:sticky;bottom:0;z-index:4;display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:12px;padding:8px 8px 8px 20px;border-radius:32px;background:color-mix(in srgb,var(--neon) 24%,var(--bg));font-weight:650;font-size:15px}.lu[hidden]{display:none}.lu .soft{min-height:44px}
+@media(min-width:900px){#lista{align-items:center}.folha{border-radius:30px;border-bottom:1px solid var(--glb);padding:0 24px 24px}}
+
+/* continuar treino */
+#volta{position:fixed;inset:0;z-index:70;display:grid;place-items:center;padding:22px;background:color-mix(in srgb,var(--bg) 66%,transparent);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);animation:fade .25s}
+#volta .card{width:100%;max-width:380px;padding:26px 22px 20px;text-align:center}#volta h2{font-size:24px;text-transform:none}#volta p{margin:6px 0 20px}.b2{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:10px}.b2 .soft{padding:0 8px;font-weight:650;white-space:nowrap}
+
+/* contorno: linha fina e clara com luz em volta, como o neon do menu */
+.hero .hc[data-h],.td[data-h]{cursor:pointer}
+.fio .l2,.fio .l1{fill:var(--n1)}.fio .l2{opacity:.17}.fio .l1{opacity:.4}.fio .nu{fill:var(--n2)}
+html[data-t=light] .fio .l2{display:none}html[data-t=light] .fio .l1{opacity:.16}.card.rx .fio .l1,.card.rx .fio .l2{fill:#fff}.card.rx .fio .nu{fill:#fff}
+.dois2 .sp button,#sers .sp button{display:grid;place-items:center}.sp button svg.i{width:18px;height:18px;stroke-width:2.6}
+.pes>#ver{width:auto;margin:0}

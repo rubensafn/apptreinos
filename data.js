@@ -95,7 +95,11 @@ export const xid=x=>x.id||x
 export const WORK=40,REST=60
 export let PREP=10
 export const setPrep=n=>PREP=n
-export const sMin=S=>S.serie?Math.round(S.x.reduce((a,x)=>a+x.s,0)*(.75+(S.rest||REST)/60)):Math.ceil(S.x.length*(S.v||1)*((S.t||WORK)+PREP)/60)
+/* onde o corpo fica em cada exercício: mudou de lugar ou de equipamento, o preparo dobra (até 20 s) */
+export const lugar=id=>{const m=by(id),p=m.props||[],t=q=>p.includes(q);return t('cable')?'na polia':t('flatbench')?'no banco, com halteres':t('db')?'em pé, com halteres':t('box')?'sentado, com o elástico':t('band')?'no chão, com o elástico':t('plate')&&!t('mat')?'com a anilha':t('step')?'em pé, no banco':t('bench')?'no banco':t('wall')||t('backwall')?'em pé, na parede':t('mat')||t('long')||t('wide')?'no colchonete':'em pé'}
+export const preparo=troca=>troca?Math.max(PREP,Math.min(20,PREP*2)):PREP
+const trocas=S=>{const x=[...Array(S.v||1)].flatMap(()=>S.x).map(q=>lugar(xid(q)));return x.filter((l,i)=>i&&l!==x[i-1]).length}
+export const sMin=S=>S.serie?Math.round(S.x.reduce((a,x)=>a+x.s,0)*(.75+(S.rest||REST)/60)):Math.ceil((S.x.length*(S.v||1)*((S.t||WORK)+PREP)+trocas(S)*(preparo(1)-PREP))/60)
 export const strip=k=>k.replace(/[LR]$/,'')
 const FOC={tibial:{tib:1},panturrilha:{calf:1},pe:{},joelho:{quad:.6},coxa:{quad:1},atras:{ham:1},quadril:{flex:1},gluteo:{glu:1},interna:{add:1},lombar:{low:1},costas:{lat:1,trap:.7},ombro:{chest:1,delt:1},pescoco:{trap:1},'z-cima':{absu:1},'z-baixo':{absd:1},'z-lado':{obl:1},'z-tras':{low:1}}
 export const BACK=['panturrilha','atras','gluteo','lombar','costas','pescoco','z-tras']
