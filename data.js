@@ -9,7 +9,7 @@ export const sessions=[
  {id:'corpo',k:'along',n:'Corpo inteiro',tag:'O principal: do peito à panturrilha',img:'corpo',t:60,x:['inclina','peito','quadriceps','quadril','posterior','gluteo','borboleta','crianca','panturrilha']},
  {id:'acordar',k:'along',n:'Ao acordar',tag:'Leve, sem dobrar a coluna',img:'acordar',t:40,x:['tornozelo','inclina','peito','quadril','ponte','birddog']},
  {id:'diario',k:'along',n:'Soltar rápido',tag:'Quando só tem 4 minutos',img:'rapido',x:['quadril','avanco','rotacao','panturrilha','gatovaca']},
- {id:'pre',k:'along',n:'Pré-corrida',tag:'Em movimento, antes de sair',img:'pre',x:['tornozelo','panturrilha','quadril','avanco','afundo']},
+ {id:'pre',k:'along',n:'Pré-corrida em casa',tag:'Pra acordar o corpo antes de sair',img:'pre',x:['tornozelo','panturrilha','quadril','avanco','afundo']},
  {id:'pos',k:'along',n:'Pós-corrida',tag:'Baixar o ritmo',img:'pos',t:60,x:['panturrilha','posterior','quadriceps','gluteo','crianca']},
  {id:'absini',k:'abs',n:'ABS pra começar',tag:'Sem aparelho e sem pressa',img:'crunch',v:2,t:30,x:['birddog','crunch','pranchareta','ponte']},
  {id:'absleve',k:'abs',n:'ABS leve',tag:'Pra fazer entre os dias fortes',img:'abs',v:2,x:['deadbug','birddog','pranchareta','joelhos']},
@@ -23,7 +23,8 @@ export const sessions=[
  {id:'forca',k:'academia',n:'Força pra correr',tag:'Joelho e quadril fortes',img:'corrida',serie:1,x:[s('bulgaro',3,8),s('subida',3,10),s('copenhagen',3,8),s('plantar',3,20),s('tibial',3,20)]},
  {id:'pernacorre',k:'academia',cr:1,n:'Perna de corredor',tag:'Uma perna de cada vez, com peso',img:'corrida',serie:1,rest:90,x:[s('gobletcalc',4,10),s('stiffapoio',3,8),s('bulgarop',3,8),s('isoafundo',2,30),s('pantuni',3,12)]},
  {id:'pernapesada',k:'academia',n:'Perna curta e pesada',tag:'Poucas séries, carga alta, 2 vezes na semana',img:'pernas',serie:1,rest:150,x:[s('hack',1,8,'5 a 8'),s('stiffbarra',1,8,'5 a 8'),s('adutora',2,8,'5 a 8'),s('flexora',2,8,'5 a 8'),s('extensora',2,8,'6 a 8'),s('pantdupla',2,8,'6 a 8')],av:'Cada série aqui vai quase no limite. Antes do hack, do stiff e da adutora, faça 2 ou 3 séries leves subindo o peso.'},
- {id:'tecnica',k:'along',kt:'Técnica de corrida',cr:1,n:'Técnica antes de correr',tag:'Aprender a pisar embaixo do quadril',img:'pre',v:3,t:60,x:['puxapasso','soldadinho'],av:'É aquecimento, não alongamento. Faça antes de sair pra correr, num ritmo leve.'}]
+ {id:'tecnica',k:'along',cr:1,n:'Passada: puxa e pisa',tag:'Aprender a pisar embaixo do quadril',img:'pre',v:3,t:60,x:['puxapasso','soldadinho'],av:'Educativo de corrida, não alongamento. Faça logo antes de correr, num ritmo leve.'},
+ {id:'educativos',k:'along',cr:1,n:'Educativos de corrida',tag:'Skips, pogo e joelho alto antes do primeiro km',img:'corrida',t:30,x:['skipa','pogo','skipb','passinho','joelhoalto','travaparede'],av:'Faça já no lugar da corrida, com uns 10 a 20 metros livres. Precisa de uma parede, poste ou muro só no último.'}]
 /* rotinas do Pique: montadas a partir de estudos. lv: 0 começando, 1 já treina, 2 treino forte; fd: dias sugeridos de seg a dom; rest: descanso entre séries */
 const E={uni:['Diamant e colegas, Int J Exerc Sci, 2021','https://pmc.ncbi.nlm.nih.gov/articles/PMC8136577/'],ing:['Ingram e colegas, Sports Medicine, 2025','https://pubmed.ncbi.nlm.nih.gov/39614059/'],del:['Warneke e colegas, J Sport Health Sci, 2025','https://pubmed.ncbi.nlm.nih.gov/40513717/'],acsm:['ACSM, 2026','https://acsm.org/resistance-training-guidelines-update-2026/'],run:['Revisão em Sports Medicine Open, 2025','https://link.springer.com/article/10.1186/s40798-025-00859-0'],forca:['Llanos-Lagos e colegas, Sports Medicine, 2024','https://pmc.ncbi.nlm.nih.gov/articles/PMC11052887/'],core:['Hung e colegas, PLoS One, 2019','https://pmc.ncbi.nlm.nih.gov/articles/PMC6407754'],pe:['Taddei e colegas, Am J Sports Med, 2020','https://pubmed.ncbi.nlm.nih.gov/33156692/']}
 const R=(id,k,lv,n,tag,img,fd,o,x,why,ref)=>({id,k,lv,n,tag,img,fd,...o,x,why,ref:E[ref],novo:1})
@@ -54,6 +55,9 @@ R('n-corredor','academia',2,'Força pesada de corredor','2 vezes na semana, long
 R('n-unilateral','academia',1,'Uma perna de cada vez','Pra corredor, com pouco peso','corrida','0100100',{serie:1,rest:75,cr:1},[s('agachabanco',3,8),s('stiffmao',3,8),s('afundo',3,10),s('copenhagen',3,8),s('pantuni',3,12)],'Correr é apoiar numa perna por vez, e aqui cada uma trabalha sozinha. Num estudo com 15 pessoas treinadas, o levantamento terra de uma perna ativou mais o posterior e o glúteo médio que o de duas. Isso mede ativação do músculo, não prova que evita lesão.','uni'),
 R('n-canela','base',0,'Canela sem elástico','Só parede e chão, 2 voltas','canela','0101010',{v:2,t:40},['tornozelo','tibial','walldrill','soleo','alongtib'],'Fortalece a frente e o fundo da perna sem precisar de aparelho. Com dor na canela, pare de correr até passar.','pe'),
 R('n-pe','base',1,'Pé e tornozelo de corredor','Com elástico, 3 dias na semana','pre','1010100',{v:2,t:40},['plantar','fibulares','tibpost','tibant','walldrill'],'Num estudo com 118 corredores, quem fortaleceu pé e tornozelo se machucou 2,4 vezes menos em um ano. Os exercícios do estudo não eram exatamente estes.','pe'))
+/* corrida por momento: em casa, na hora, depois, e o que se faz nos outros dias */
+const MO={casa:['pre','n-aquece'],hora:['educativos','tecnica'],pos:['pos'],forca:['pernacorre','n-unilateral','forca','n-corredor'],base:['canela','n-canela','n-pe','core','n-abscorre']}
+for(const k in MO)for(const i of MO[k])sessions.find(s=>s.id===i).mo=k
 for(const i of['forca','core','pre','pos','canela','n-aquece','n-abscorre','n-corredor','n-pe','n-canela'])sessions.find(s=>s.id===i).cr=1
 /* por área: soltar (r-) e fortalecer (f-) */
 const A=(id,n,img,soft,hard,warn)=>({id,n,img,soft,hard,warn})
@@ -106,8 +110,8 @@ export const FAM=[['stiffapoio','stiffmao','stiffuni'],['afundo','bulgaro','bulg
 export const fam=id=>FAM.find(f=>f.includes(id))
 /* pra que serve, em poucas palavras */
 export const PRA={quadril:'Soltar a frente do quadril',bulgaro:'Força e equilíbrio de uma perna',panturrilha:'Soltar a panturrilha',deadbug:'Firmar o tronco sem forçar a lombar',extensao:'Força na barriga',prancha:'Tronco firme com movimento',polia:'Barriga forte com carga',rotacao:'Soltar a lombar',kick:'Tronco firme girando',rotpolia:'Força pra girar o tronco',afundo:'Fortalecer joelho e quadril',lateral:'Força e abertura na virilha',subida:'Força pra subida e escada',avanco:'Soltar quadril e coluna',tornozelo:'Acordar o tornozelo antes de correr',plantar:'Fortalecer a panturrilha',tibial:'Fortalecer a canela',copenhagen:'Proteger a virilha',joelhos:'Resistência da barriga',polianpe:'Barriga forte com carga',obliquo:'Força nas laterais',agachamento:'Aprender o movimento e fortalecer',terra:'Força no posterior e glúteo',ponte:'Ativar o glúteo',flexao:'Força no peito sem aparelho',supino:'Força no peito',remada:'Força nas costas',puxada:'Costas mais largas',desenvolvimento:'Força nos ombros',elevacao:'Ombro mais largo',rosca:'Força no bíceps',triceps:'Força no tríceps',tibpost:'Sustentar o arco do pé',walldrill:'Panturrilha na posição de corrida',tibant:'Fortalecer a canela',soleo:'Sustentar a passada em corrida longa',fibulares:'Firmar o tornozelo',gatovaca:'Soltar a coluna',crianca:'Relaxar costas e lombar',posterior:'Soltar atrás da coxa',gluteo:'Soltar o glúteo',quadriceps:'Soltar a frente da coxa',borboleta:'Soltar a virilha',peito:'Abrir o peito depois do computador',inclina:'Soltar a lateral do tronco',birddog:'Estabilizar a lombar',pranchareta:'Tronco firme',pranchalat:'Firmar quadril e lateral',crunch:'Força na barriga, parte de cima',pescoco:'Aliviar tensão no pescoço',rotpescoco:'Ganhar giro no pescoço',ombro:'Soltar atrás do ombro',alongtib:'Soltar a canela',soleowall:'Soltar a panturrilha de baixo',elevpernas:'Força na barriga, parte de baixo',reverso:'Barriga de baixo sem forçar o pescoço',climber:'Tronco firme com fôlego',bicicleta:'Barriga e laterais juntas',russo:'Força pra girar o tronco',calcanhar:'Laterais da barriga',superman:'Fortalecer a lombar',
-agachabarra:'Ganhar força com carga alta',goblet:'Agachar com peso e boa postura',gobletcalc:'Coxa forte e joelho preparado',agachabanco:'Força de uma perna, como na corrida',stiffapoio:'Posterior forte, com equilíbrio fácil',stiffmao:'Posterior forte, com a mão ajudando',stiffuni:'Força e equilíbrio avançado',bulgarop:'Força de uma perna com carga',isoafundo:'Aguentar a posição da passada',pantuni:'Panturrilha forte pra correr',pantdupla:'Panturrilha forte',hack:'Coxa forte com as costas apoiadas',stiffbarra:'Posterior forte com carga alta',adutora:'Fortalecer a virilha',flexora:'Isolar o posterior da coxa',extensora:'Isolar a frente da coxa',puxapasso:'Pisar mais perto do quadril',soldadinho:'Passada mais eficiente'}
-/* filtro de academia */
+agachabarra:'Ganhar força com carga alta',goblet:'Agachar com peso e boa postura',gobletcalc:'Coxa forte e joelho preparado',agachabanco:'Força de uma perna, como na corrida',stiffapoio:'Posterior forte, com equilíbrio fácil',stiffmao:'Posterior forte, com a mão ajudando',stiffuni:'Força e equilíbrio avançado',bulgarop:'Força de uma perna com carga',isoafundo:'Aguentar a posição da passada',pantuni:'Panturrilha forte pra correr',pantdupla:'Panturrilha forte',hack:'Coxa forte com as costas apoiadas',stiffbarra:'Posterior forte com carga alta',adutora:'Fortalecer a virilha',flexora:'Isolar o posterior da coxa',extensora:'Isolar a frente da coxa',skipa:'Coordenar joelho, braço e pisada',pogo:'Deixar o pé rápido e elástico',skipb:'Aprender a puxar o pé pra baixo',passinho:'Acordar o tornozelo e achar o ritmo',joelhoalto:'Subir a frequência antes de correr',travaparede:'Firmar o quadril no apoio',puxapasso:'Pisar mais perto do quadril',soldadinho:'Passada mais eficiente'}
+/* tipos de treino: cada um tem uma cor. sub: as partes de dentro; x aponta pra outro tipo */
 const PER=['quad','ham','glu','calf','add','tib','flex']
 export const grupo=S=>{const h=loadOf(S);let a=0,b=0;for(const k in h)PER.includes(k)?a+=h[k]:b+=h[k];const q=a/(a+b||1);return q>.68?'perna':q<.32?'tronco':'todo'}
 export const WORK=40,REST=60
@@ -178,3 +182,32 @@ export function readTrack(txt){const x=new DOMParser().parseFromString(txt,'text
 export function sample(P,today,items){const L=[],T=iso(today);let i=0;for(const w of P)for(const x of w.days){if(x.d>=T)continue;for(const[k,,,,id]of items(x)){i++;if(i%7===3)continue
   if(k==='corrida')L.push({ex:1,d:x.d,k,n:x.run.t,km:Math.round(x.run.km*(.96+(i%5)*.02)*10)/10,sec:Math.round(x.run.km*(345+(i%4)*9)),hot:runLoad(x.run.km)})
   else{const S=sessions.find(s=>s.id===id);if(S)L.push({ex:1,d:x.d,k,sid:id,n:S.n,min:sMin(S),vol:k==='academia'?4300+i*9:undefined,hot:k==='along'?{}:loadOf(S)})}}}return L}
+
+/* corrida vale mais que o resto: força, core e canela de corredor são corrida, mesmo feitos na academia */
+export const tipo=S=>S.cr||S.k==='corrida'?'corrida':S.k==='academia'?'musc':S.k==='abs'?'abs':'along'
+export const TP={
+ corrida:{n:'Corrida',d:'Antes, na hora, depois e a força de corredor',img:'corrida',sub:[
+  ['casa','Antes','Antes de sair de casa','Ainda em casa, de manhã. Solta tornozelo, quadril e panturrilha em movimento.'],
+  ['hora','Na hora','Na hora de correr','Os educativos: você já está no lugar e vai começar em seguida.'],
+  ['pos','Depois','Depois de correr','Pra baixar o ritmo e alongar com calma.'],
+  ['forca','Força','Força na academia','Musculação pensada pra corrida, com uma perna de cada vez. O foco não é ficar grande.'],
+  ['base','Core','Canela, pé e core','Em casa, nos dias em que você não corre.']]},
+ musc:{n:'Academia',d:'Musculação: pernas, braços, tronco e corpo todo',img:'ginasio',sub:[
+  ['perna','Pernas','Pernas','Coxa, posterior, glúteo e panturrilha.'],
+  ['tronco','Braços','Braços e tronco','Peito, costas, ombros, bíceps e tríceps.'],
+  ['todo','Corpo todo','Corpo todo','Um pouco de tudo no mesmo dia.'],
+  ['x','Corredor','Pra quem corre','Também é na academia, mas pensado pra correr melhor, não pra ganhar tamanho.','forca']]},
+ abs:{n:'ABS',d:'Em casa, na academia ou por parte do abdômen',img:'abs',sub:[
+  ['casa','Em casa','Em casa','Só o chão e um colchonete.'],
+  ['apar','Academia','Na academia','Com polia e carga.'],
+  ['parte','Partes','Por parte do abdômen','Escolha onde quer sentir mais.'],
+  ['x','Corredor','Pra quem corre','Core pra manter o tronco firme no fim da corrida.','base']]},
+ along:{n:'Alongamento',d:'Corpo todo, por parte ou num momento do dia',img:'acordar',sub:[
+  ['corpo','Corpo','Corpo todo','Da cabeça ao pé, numa sequência só.'],
+  ['dia','Dia','No seu dia','Ao acordar, na pausa do trabalho ou antes de dormir.'],
+  ['foco','Região','Uma região com calma','Mais tempo no mesmo lugar.'],
+  ['parte','Partes','Por parte do corpo','Escolha onde está travado. Dá pra soltar e fortalecer.'],
+  ['x','Corredor','Pra quem corre','Antes de sair e depois de correr.','casa,pos']]}}
+const DIA2=['acordar','diario','n-mesa','n-noite'],FOCO=['n-coluna','n-quadril','n-pernas','n-ombro']
+export const subDe=S=>{const t=tipo(S);return t==='corrida'?S.mo:t==='musc'?grupo(S):t==='abs'?(S.zone?'parte':S.x.some(x=>by(xid(x)).props.includes('cable'))?'apar':'casa'):S.area?'parte':DIA2.includes(S.id)?'dia':FOCO.includes(S.id)?'foco':'corpo'}
+export const rotulo=S=>{const t=tipo(S),q=t==='corrida'&&TP.corrida.sub.find(a=>a[0]===S.mo);return S.area?'Por parte do corpo':q?'Corrida: '+q[2].toLowerCase():TP[t].n}
